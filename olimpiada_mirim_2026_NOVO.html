@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olimpíada Mirim em História do Brasil 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#C8941A;--dark:#1A1207;--parch:#F5EDD8;--green:#2D5A27;--blue:#1A3A5C}
+html,body{min-height:100%;font-family:'Crimson Pro',Georgia,serif;color:var(--dark)}
+
+/* LOADING */
+#ld{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(26,18,7,.85);z-index:9999;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+#ld.on{display:flex}
+.sp{width:38px;height:38px;border:3px solid rgba(200,148,26,.2);border-top-color:#C8941A;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#ldTxt{color:#F5EDD8;font-family:'Playfair Display',serif;font-size:15px}
+#cfgWarn{background:#8B1A1A;color:#F5EDD8;padding:10px 16px;text-align:center;font-size:13px;display:none;position:fixed;top:0;left:0;right:0;z-index:8000}
+
+/* PUBLIC SCREEN */
+.pub{display:flex;flex-direction:column;min-height:100vh;background:linear-gradient(160deg,#1A1207 0%,#2D1F0A 60%,#3D2A10 100%)}
+.pub-hdr{padding:1.5rem 1.5rem 0;text-align:center}
+.logos{display:flex;align-items:center;justify-content:center;gap:2rem;margin-bottom:1.2rem}
+.lg-a{background:#C8941A;color:#1A1207;font-family:'Playfair Display',serif;font-size:11px;font-weight:700;padding:8px 12px;border-radius:4px;text-align:center;line-height:1.4}
+.lg-sep{width:1px;height:40px;background:rgba(200,148,26,.4)}
+.lg-b{background:rgba(200,148,26,.15);border:1px solid rgba(200,148,26,.4);color:#C8941A;font-family:'Playfair Display',serif;font-size:11px;font-weight:700;padding:8px 12px;border-radius:4px;text-align:center;line-height:1.4}
+.pub-ttl{font-family:'Playfair Display',serif;font-size:26px;color:#F5EDD8;text-align:center;line-height:1.2;margin-bottom:.3rem}
+.pub-sub{color:rgba(200,148,26,.9);font-size:13px;text-align:center;margin-bottom:1.5rem;font-style:italic}
+.pub-tabs{display:flex;border-bottom:1px solid rgba(200,148,26,.25);background:rgba(255,255,255,.04)}
+.pub-tab{flex:1;padding:11px 8px;text-align:center;color:rgba(245,237,216,.5);font-size:14px;cursor:pointer;border-bottom:2px solid transparent;font-family:'Crimson Pro',serif;transition:all .2s}
+.pub-tab.active{color:#C8941A;border-bottom-color:#C8941A;background:rgba(200,148,26,.05)}
+
+/* LOGIN */
+.login-pnl{padding:1.5rem;display:flex;flex-direction:column;align-items:center;flex:1}
+.login-box{background:rgba(245,237,216,.06);border:1px solid rgba(200,148,26,.3);border-radius:12px;padding:1.5rem;width:100%;max-width:360px}
+.login-box label{display:block;color:#C8941A;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.login-box select,.login-box input{width:100%;padding:10px 14px;background:rgba(26,18,7,.6);border:1px solid rgba(200,148,26,.4);border-radius:6px;color:#F5EDD8;font-family:'Crimson Pro',serif;font-size:15px;margin-bottom:1rem;appearance:none}
+.login-box select option{background:#2D1F0A;color:#F5EDD8}
+.btn-enter{width:100%;padding:12px;background:#C8941A;color:#1A1207;font-family:'Playfair Display',serif;font-size:16px;font-weight:700;border:none;border-radius:6px;cursor:pointer;transition:background .2s}
+.btn-enter:hover{background:#E5A820}
+.login-err{color:#E24B4A;font-size:13px;text-align:center;margin-top:.5rem;min-height:18px}
+.visit-btn{display:block;margin-top:1rem;text-align:center;color:rgba(200,148,26,.7);font-size:14px;cursor:pointer;text-decoration:underline;font-style:italic}
+.visit-btn:hover{color:#C8941A}
+
+/* RANKING PUBLIC */
+.rank-pnl{padding:1.5rem;flex:1}
+.rank-lock{text-align:center;padding:3rem 1rem}
+.rank-lock-ico{font-size:48px;margin-bottom:1rem}
+.rank-lock-ttl{font-family:'Playfair Display',serif;color:#F5EDD8;font-size:20px;margin-bottom:.5rem}
+.rank-lock-sub{color:rgba(245,237,216,.45);font-size:14px;font-style:italic}
+.rank-ttl{font-family:'Playfair Display',serif;color:#C8941A;font-size:18px;text-align:center;margin-bottom:1rem}
+.rank-badge{display:inline-block;background:rgba(200,148,26,.2);border:1px solid rgba(200,148,26,.4);color:#C8941A;font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:1rem}
+.rank-card{background:rgba(245,237,216,.07);border:1px solid rgba(200,148,26,.18);border-radius:10px;padding:12px 16px;margin-bottom:8px;display:flex;align-items:center;gap:14px}
+.rank-pos{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;min-width:32px;text-align:center}
+.rp1{color:#C8941A}.rp2{color:#B0B0B0}.rp3{color:#CD7F32}.rpn{color:rgba(245,237,216,.3)}
+.rank-inf{flex:1}
+.rank-nm{font-family:'Playfair Display',serif;font-size:16px;color:#F5EDD8;margin-bottom:2px}
+.rank-mb{font-size:12px;color:rgba(245,237,216,.4)}
+.rank-bw{width:80px;background:rgba(200,148,26,.12);border-radius:20px;height:5px;overflow:hidden;margin-top:5px}
+.rank-bf{height:100%;background:#C8941A;border-radius:20px}
+.rank-pts{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:#C8941A;min-width:48px;text-align:right}
+.rank-ptl{font-size:10px;color:rgba(200,148,26,.6);text-align:right;margin-top:1px}
+.rank-ans{font-size:11px;color:rgba(245,237,216,.35);text-align:right}
+.rank-ref{background:transparent;border:1px solid rgba(200,148,26,.3);color:rgba(200,148,26,.7);padding:5px 14px;border-radius:20px;cursor:pointer;font-size:12px;font-family:'Crimson Pro',serif;display:block;margin:0 auto 1rem}
+.rank-foot{text-align:center;color:rgba(245,237,216,.3);font-size:12px;font-style:italic;margin-top:.5rem}
+
+/* VISITOR MODE */
+.vis-pnl{padding:1rem;flex:1}
+.vis-banner{background:rgba(26,58,92,.2);border-bottom:1px solid rgba(26,58,92,.4);padding:8px 16px;font-size:13px;color:rgba(200,218,245,.9);text-align:center;display:flex;align-items:center;justify-content:center;gap:8px}
+.vis-q{background:#fff;border:1px solid rgba(200,148,26,.2);border-radius:10px;margin-bottom:1rem;overflow:hidden}
+.vis-qh{background:linear-gradient(135deg,#1A3A5C,#0D2035);padding:12px 16px;display:flex;align-items:baseline;gap:10px}
+.vis-qn{font-family:'Playfair Display',serif;color:#C8941A;font-size:20px;font-weight:900}
+.vis-phase{margin-left:auto;font-size:11px;padding:2px 8px;border-radius:10px;background:rgba(200,148,26,.2);color:#C8941A}
+.vis-body{padding:16px}
+.vis-intro{font-size:13px;color:rgba(26,18,7,.6);margin-bottom:10px;font-style:italic}
+.vis-doc-btn{background:rgba(45,90,39,.08);border:1px solid rgba(45,90,39,.25);color:#2D5A27;font-size:12px;padding:4px 10px;border-radius:20px;cursor:pointer;margin-bottom:12px;display:inline-block}
+.vis-doc-btn:hover{background:rgba(45,90,39,.18)}
+.vis-txt{font-size:15px;line-height:1.7;color:#1A1207;margin-bottom:14px}
+.vis-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid rgba(200,148,26,.15);border-radius:7px;margin-bottom:6px;background:#FAFAF8}
+.vis-ltr{width:26px;height:26px;min-width:26px;border-radius:50%;border:1.5px solid rgba(200,148,26,.4);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:12px;color:#C8941A}
+.vis-t{font-size:14px;line-height:1.5;color:#1A1207}
+.phase2-locked{background:rgba(26,58,92,.07);border:1px solid rgba(26,58,92,.2);border-radius:10px;padding:2rem;text-align:center;margin:1rem 0}
+
+/* MAIN APP */
+.main{display:none;flex-direction:column;min-height:100vh;background:var(--parch)}
+.hdr{background:linear-gradient(135deg,#1A1207,#2D1F0A);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #C8941A}
+.hdr-ttl{font-family:'Playfair Display',serif;color:#F5EDD8;font-size:17px}
+.hdr-team{color:#C8941A;font-size:14px;font-style:italic}
+.btn-exit{background:transparent;border:1px solid rgba(200,148,26,.4);color:#C8941A;padding:6px 14px;border-radius:5px;cursor:pointer;font-size:13px}
+.test-banner{background:rgba(200,148,26,.15);border-bottom:1px dashed rgba(200,148,26,.5);padding:8px 16px;font-size:13px;color:#C8941A;text-align:center;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.btn-rst{background:rgba(226,75,74,.08);border:1px solid rgba(226,75,74,.3);color:#E24B4A;padding:5px 12px;border-radius:5px;font-size:12px;cursor:pointer}
+.phase2-banner{background:linear-gradient(135deg,rgba(26,58,92,.15),rgba(26,58,92,.08));border-bottom:1px solid rgba(26,58,92,.3);padding:8px 16px;font-size:13px;color:#1A3A5C;text-align:center;font-style:italic}
+.nav-tabs{display:flex;border-bottom:1px solid rgba(200,148,26,.3);background:#1A1207;overflow-x:auto;scrollbar-width:none}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{flex:none;padding:10px 16px;color:rgba(245,237,216,.55);font-size:13px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;font-family:'Crimson Pro',serif;transition:all .2s}
+.nav-tab.active{color:#C8941A;border-bottom-color:#C8941A}
+.nav-tab.answered::after{content:"•";margin-left:4px;color:#2D5A27}
+.nav-sep{flex:none;padding:10px 8px;color:rgba(200,148,26,.4);font-size:12px;font-style:italic;white-space:nowrap;font-family:'Crimson Pro',serif;border-left:1px solid rgba(200,148,26,.2);cursor:default}
+.score-pnl{background:#1A1207;border-bottom:1px solid rgba(200,148,26,.2);padding:10px 20px;display:flex;align-items:center;gap:20px}
+.sc-it{display:flex;flex-direction:column;align-items:center}
+.sc-lbl{color:rgba(245,237,216,.45);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.sc-val{color:#C8941A;font-family:'Playfair Display',serif;font-size:20px}
+.sc-sep{width:1px;height:30px;background:rgba(200,148,26,.2)}
+.prog-bar{flex:1;background:rgba(200,148,26,.12);border-radius:20px;height:6px;overflow:hidden}
+.prog-fill{height:100%;background:#C8941A;border-radius:20px;transition:width .5s}
+.content{flex:1;padding:20px;overflow-y:auto;background:var(--parch)}
+
+/* QUESTION CARD */
+.q-card{background:#fff;border:1px solid rgba(200,148,26,.25);border-radius:12px;overflow:hidden;margin-bottom:1rem}
+.q-hdr{background:linear-gradient(135deg,#1A3A5C,#0D2035);padding:14px 18px;display:flex;align-items:baseline;gap:12px}
+.q-num{font-family:'Playfair Display',serif;color:#C8941A;font-size:22px;font-weight:900}
+.q-nl{color:rgba(245,237,216,.7);font-size:13px}
+.q-phase{margin-left:auto;font-size:11px;padding:2px 8px;border-radius:10px;background:rgba(200,148,26,.15);color:#C8941A}
+.q-status{font-size:12px;padding:3px 10px;border-radius:20px;border:1px solid rgba(200,148,26,.4);color:#C8941A;margin-left:8px}
+.q-body{padding:18px}
+.q-intro{font-size:14px;color:rgba(26,18,7,.6);margin-bottom:12px;font-style:italic;line-height:1.5}
+.doc-btn{background:rgba(45,90,39,.08);border:1px solid rgba(45,90,39,.25);color:#2D5A27;font-size:12px;padding:5px 12px;border-radius:20px;cursor:pointer;font-weight:500;transition:all .2s;margin-bottom:14px;display:inline-block}
+.doc-btn:hover{background:rgba(45,90,39,.18)}
+.q-text{font-size:15px;line-height:1.7;color:#1A1207;margin-bottom:16px}
+.opts{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1.5px solid rgba(200,148,26,.2);border-radius:8px;cursor:pointer;transition:all .2s;background:#FAFAF8}
+.opt:hover:not(.locked){border-color:#C8941A;background:rgba(200,148,26,.04)}
+.opt.sel{border-color:#C8941A;background:rgba(200,148,26,.08)}
+.opt.sel .opt-l{background:#C8941A;color:#1A1207;border-color:#C8941A}
+.opt.locked{cursor:not-allowed}
+.opt.r5{border-color:#2D5A27;background:rgba(45,90,39,.07)}
+.opt.r4{border-color:#639922;background:rgba(99,153,34,.06)}
+.opt.r1{border-color:#C8941A;background:rgba(200,148,26,.06)}
+.opt.r0{border-color:#E24B4A;background:rgba(226,75,74,.06)}
+.opt-l{width:28px;height:28px;min-width:28px;border-radius:50%;border:1.5px solid rgba(200,148,26,.5);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:13px;color:#C8941A;transition:all .2s}
+.opt-t{font-size:14px;line-height:1.6;color:#1A1207;flex:1}
+.opt-s{margin-left:auto;font-family:'Playfair Display',serif;font-size:16px;font-weight:700;min-width:24px;text-align:right}
+.s5{color:#2D5A27}.s4{color:#639922}.s1{color:#C8941A}.s0{color:#E24B4A}
+.q-actions{display:flex;gap:10px;margin-top:4px;flex-wrap:wrap;align-items:center}
+.btn-conf{padding:10px 20px;background:#C8941A;color:#1A1207;border:none;border-radius:6px;font-family:'Playfair Display',serif;font-weight:700;font-size:14px;cursor:pointer;transition:background .2s}
+.btn-conf:hover{background:#E5A820}
+.btn-conf:disabled{background:rgba(200,148,26,.25);cursor:not-allowed;color:rgba(26,18,7,.4)}
+.btn-nxt{padding:10px 20px;background:transparent;color:#1A3A5C;border:1.5px solid #1A3A5C;border-radius:6px;font-family:'Playfair Display',serif;font-size:14px;cursor:pointer}
+.ans-badge{display:flex;align-items:center;gap:6px;color:#2D5A27;font-size:13px;font-style:italic}
+.lock-msg{background:rgba(26,58,92,.06);border:1px solid rgba(26,58,92,.2);border-radius:8px;padding:12px 16px;font-size:14px;color:#1A3A5C;display:flex;align-items:center;gap:10px;margin-top:4px}
+
+/* RESULTS */
+.res-hdr{text-align:center;padding:2rem 1rem;background:linear-gradient(135deg,#1A1207,#2D1F0A);border-radius:12px;margin-bottom:1.5rem}
+.res-ttl{font-family:'Playfair Display',serif;color:#F5EDD8;font-size:24px;margin-bottom:.3rem}
+.res-team{color:#C8941A;font-size:15px;font-style:italic;margin-bottom:1rem}
+.res-big{font-family:'Playfair Display',serif;color:#C8941A;font-size:52px;font-weight:900}
+.res-lbl{color:rgba(245,237,216,.5);font-size:13px}
+.res-medal{display:inline-block;padding:6px 18px;border-radius:20px;font-family:'Playfair Display',serif;font-weight:700;font-size:15px;margin-top:.5rem}
+.m-ouro{background:#C8941A;color:#1A1207}.m-prata{background:#B0B0B0;color:#1A1207}.m-bronze{background:#CD7F32;color:#1A1207}.m-part{background:rgba(245,237,216,.15);color:#F5EDD8;border:1px solid rgba(245,237,216,.3)}
+.res-bd{background:#fff;border:1px solid rgba(200,148,26,.2);border-radius:10px;overflow:hidden}
+.res-bdh{background:#1A3A5C;color:#F5EDD8;padding:10px 16px;font-family:'Playfair Display',serif;font-size:15px}
+.res-row{display:flex;align-items:center;padding:10px 16px;border-bottom:.5px solid rgba(200,148,26,.12);gap:12px}
+.res-row:last-child{border-bottom:none}
+.res-qn{font-family:'Playfair Display',serif;color:#C8941A;font-weight:700;font-size:15px;min-width:24px}
+.res-qa{flex:1;font-size:13px;color:rgba(26,18,7,.7)}
+.res-qs{font-family:'Playfair Display',serif;font-size:17px;font-weight:700}
+.res-lock{background:rgba(26,58,92,.08);border:1px solid rgba(26,58,92,.25);border-radius:10px;padding:1.5rem;text-align:center;margin-bottom:1.5rem}
+
+/* ADMIN */
+.adm{padding:20px}
+.adm-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;padding-bottom:10px;border-bottom:2px solid #C8941A;flex-wrap:wrap;gap:10px}
+.adm-ttl{font-family:'Playfair Display',serif;color:#1A1207;font-size:22px}
+.adm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:1.5rem}
+.stat-c{background:rgba(26,18,7,.05);border:1px solid rgba(200,148,26,.2);border-radius:8px;padding:12px;text-align:center}
+.stat-n{font-family:'Playfair Display',serif;font-size:26px;color:#C8941A}
+.stat-l{font-size:11px;color:rgba(26,18,7,.5);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.rel-box{background:#fff;border:2px solid rgba(200,148,26,.3);border-radius:12px;padding:16px 20px;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.rel-box.on{border-color:#2D5A27;background:rgba(45,90,39,.04)}
+.rel-box.on2{border-color:#1A3A5C;background:rgba(26,58,92,.04)}
+.rel-ttl{font-family:'Playfair Display',serif;font-size:16px;color:#1A1207;margin-bottom:3px}
+.rel-sub{font-size:13px;color:rgba(26,18,7,.5);font-style:italic}
+.tgl{display:flex;align-items:center;gap:10px}
+.tgl-l{font-size:13px;font-weight:500}.tgl-off{color:#E24B4A}.tgl-on{color:#2D5A27}.tgl-on2{color:#1A3A5C}
+.tgl-w{position:relative;width:52px;height:28px;cursor:pointer}
+.tgl-w input{opacity:0;width:0;height:0;position:absolute}
+.tgl-s{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(226,75,74,.25);border:1.5px solid #E24B4A;border-radius:28px;transition:.3s}
+.tgl-s::before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#E24B4A;border-radius:50%;transition:.3s}
+input:checked+.tgl-s{background:rgba(45,90,39,.15);border-color:#2D5A27}
+input:checked+.tgl-s::before{transform:translateX(24px);background:#2D5A27}
+input.t2:checked+.tgl-s{background:rgba(26,58,92,.15);border-color:#1A3A5C}
+input.t2:checked+.tgl-s::before{background:#1A3A5C}
+.rk-tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;border:1px solid rgba(200,148,26,.2)}
+.rk-tbl thead tr{background:#1A3A5C}
+.rk-tbl thead th{color:#F5EDD8;padding:10px 14px;text-align:left;font-family:'Playfair Display',serif;font-size:14px}
+.rk-tbl thead th:last-child{text-align:right}
+.rk-tbl tbody tr{border-bottom:.5px solid rgba(200,148,26,.12)}
+.rk-tbl tbody tr:last-child{border-bottom:none}
+.rk-tbl tbody td{padding:11px 14px;font-size:14px;color:#1A1207;vertical-align:middle}
+.rk-tbl tbody td:last-child{text-align:right;font-family:'Playfair Display',serif;font-size:18px;color:#C8941A;font-weight:700}
+.rk-tbl tbody tr.row-test{opacity:.55;border-top:1px dashed rgba(200,148,26,.3)}
+.rk-m{display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;font-weight:700;font-size:12px;margin-right:8px;font-family:'Playfair Display',serif}
+.rk1{background:#C8941A;color:#1A1207}.rk2{background:#B0B0B0;color:#1A1207}.rk3{background:#CD7F32;color:#1A1207}.rkn{background:rgba(200,148,26,.15);color:#C8941A}
+.mbrs{font-size:12px;color:rgba(26,18,7,.45);margin-top:2px}
+.pmini{height:5px;background:rgba(200,148,26,.12);border-radius:10px;margin-top:4px;width:100px;overflow:hidden}
+.pmf{height:100%;background:#C8941A;border-radius:10px}
+.pass-sec{background:#fff;border:1px solid rgba(200,148,26,.2);border-radius:10px;padding:14px 18px;margin-top:1.5rem}
+.pass-ttl{font-family:'Playfair Display',serif;font-size:15px;color:#1A1207;margin-bottom:10px}
+.pass-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:.5px solid rgba(200,148,26,.1);font-size:13px}
+.pass-row:last-child{border-bottom:none}
+.pass-code{color:#1A3A5C;font-family:monospace;font-size:13px;background:rgba(26,58,92,.06);padding:2px 8px;border-radius:4px}
+.btn-ref{background:transparent;border:1px solid rgba(200,148,26,.4);color:#C8941A;padding:6px 14px;border-radius:5px;cursor:pointer;font-size:13px;font-family:'Crimson Pro',serif}
+.btn-clr{background:rgba(226,75,74,.08);border:1px solid rgba(226,75,74,.3);color:#E24B4A;padding:6px 14px;border-radius:5px;cursor:pointer;font-size:13px;font-family:'Crimson Pro',serif;margin-left:8px}
+
+/* DOCUMENT MODAL */
+.modal-ov{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(26,18,7,.78);display:none;z-index:1000;overflow-y:auto;padding:1rem}
+.modal-ov.open{display:block}
+.modal-box{background:#F5EDD8;border:2px solid #C8941A;border-radius:12px;width:100%;max-width:680px;padding:1.5rem;position:relative;margin:0 auto}
+.modal-close{position:absolute;top:12px;right:14px;background:transparent;border:none;font-size:22px;color:#C8941A;cursor:pointer;line-height:1}
+.modal-type{color:#C8941A;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.modal-ttl{font-family:'Playfair Display',serif;font-size:18px;color:#1A1207;margin-bottom:14px;padding-right:2rem;line-height:1.3}
+
+/* IMAGE IN MODAL */
+.img-wrap{background:#1A1207;border-radius:8px;overflow:hidden;margin-bottom:14px;display:flex;align-items:center;justify-content:center;min-height:180px;cursor:zoom-in;position:relative}
+.img-wrap img{max-width:100%;max-height:420px;object-fit:contain;display:block}
+.img-loading{color:rgba(245,237,216,.5);font-size:13px;padding:2rem;font-style:italic;text-align:center;position:absolute}
+.img-credit{font-size:11px;color:rgba(26,18,7,.45);text-align:center;margin-top:-10px;margin-bottom:14px;font-style:italic}
+.img-fail{padding:14px;text-align:center}
+
+.transcr-box{background:#fff;border:1px solid rgba(200,148,26,.25);border-radius:8px;padding:14px 16px;margin-bottom:14px}
+.transcr-lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#C8941A;margin-bottom:10px;font-weight:600}
+.transcr-txt{font-size:14px;line-height:1.85;color:#1A1207;white-space:pre-line}
+.gloss{background:rgba(200,148,26,.06);border:1px solid rgba(200,148,26,.2);border-radius:6px;padding:10px 14px;margin-top:10px;font-size:13px;color:rgba(26,18,7,.7)}
+.ficha-box{background:rgba(26,18,7,.04);border:1px solid rgba(200,148,26,.15);border-radius:8px;padding:12px 14px;margin-bottom:12px}
+.ficha-lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#1A3A5C;margin-bottom:8px;font-weight:600}
+.ficha-txt{font-size:13px;line-height:1.7;color:rgba(26,18,7,.65)}
+.src-link{display:inline-flex;align-items:center;gap:6px;color:#1A3A5C;font-size:13px;background:rgba(26,58,92,.07);border:1px solid rgba(26,58,92,.2);padding:6px 12px;border-radius:6px;text-decoration:none;margin-top:4px;margin-right:6px}
+
+/* LIGHTBOX */
+#lightbox{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.95);z-index:9998;display:none;align-items:center;justify-content:center;cursor:zoom-out}
+#lightbox.on{display:flex}
+#lightbox img{max-width:95vw;max-height:90vh;object-fit:contain;border-radius:4px}
+#lbClose{position:absolute;top:16px;right:20px;color:#fff;font-size:28px;cursor:pointer;background:rgba(255,255,255,.1);border:none;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+#lbCredit{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:rgba(255,255,255,.6);font-size:12px;font-style:italic}
+</style>
+</head>
+<body>
+<div id="ld"><div class="sp"></div><p id="ldTxt">Carregando...</p></div>
+<div id="cfgWarn">⚠️ <strong>Configure o Firebase:</strong> Substitua <code>SEU-PROJETO</code> pela URL do seu banco de dados.</div>
+
+<div id="lightbox" onclick="closeLightbox()">
+  <button id="lbClose" onclick="closeLightbox()">✕</button>
+  <img id="lbImg" src="" alt="">
+  <div id="lbCredit"></div>
+</div>
+
+<div id="app">
+<!-- ===== PUBLIC SCREEN ===== -->
+<div class="pub" id="pubScreen">
+  <div class="pub-hdr">
+    <div class="logos">
+      <div class="lg-a">OLIMPÍADA<br>MIRIM<br>HISTÓRIA</div>
+      <div class="lg-sep"></div>
+      <div class="lg-b">GAMIFICAÇÃO<br>TOTAL</div>
+    </div>
+    <div class="pub-ttl">Olimpíada Mirim em História do Brasil</div>
+    <div class="pub-sub">Fase 1 &amp; 2 · 2026 · Atividade escolar autoral inspirada no formato de olimpíadas de História, sem vínculo oficial com a ONHB, IFCH ou Unicamp.</div>
+  </div>
+  <div class="pub-tabs">
+    <div class="pub-tab active" id="tabLogin" onclick="switchTab('login')">🔐 Entrar</div>
+    <div class="pub-tab" id="tabVisit" onclick="switchTab('visit')">👁️ Visitar</div>
+    <div class="pub-tab" id="tabRank" onclick="switchTab('rank')">🏆 Ranking</div>
+  </div>
+  <div id="loginPanel" class="login-pnl">
+    <div class="login-box">
+      <label>Selecione sua equipe</label>
+      <select id="teamSel">
+        <option value="">— escolha sua equipe —</option>
+        <option>Neandertais da Juréia</option>
+        <option>Os Exploradores</option>
+        <option>Nômades</option>
+        <option>Tempo Cronológico</option>
+        <option>Sambaquis</option>
+        <option>Historiadores</option>
+        <option>Os Pensadores</option>
+        <option>Trovão do Tempo</option>
+        <option value="Equipe Teste">⚗️ Equipe Teste</option>
+        <option value="admin">🔐 Professor</option>
+      </select>
+      <label>Senha</label>
+      <input type="password" id="passIn" placeholder="••••••"/>
+      <button class="btn-enter" onclick="doLogin()">Entrar na Olimpíada</button>
+      <div class="login-err" id="loginErr"></div>
+    </div>
+  </div>
+  <div id="visitPanel" class="vis-pnl" style="display:none">
+    <div class="vis-banner">👁️ <strong>Modo visitante</strong> — visualização das questões sem login · somente leitura</div>
+    <div id="visitContent" style="margin-top:1rem"></div>
+  </div>
+  <div class="rank-pnl" id="rankPanel" style="display:none">
+    <div id="rankContent"></div>
+  </div>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div class="main" id="mainApp">
+  <div class="hdr">
+    <div><div class="hdr-ttl">Olimpíada Mirim em História — 2026</div><div class="hdr-team" id="hdrTeam"></div></div>
+    <button class="btn-exit" onclick="doLogout()">Sair</button>
+  </div>
+  <div id="testBanner" style="display:none" class="test-banner">
+    ⚗️ <strong>Modo de revisão</strong> — Equipe Teste. As respostas não contam para o ranking.
+    <button class="btn-rst" onclick="resetTeste()">🔄 Limpar</button>
+  </div>
+  <div id="phase2Banner" style="display:none" class="phase2-banner">
+    📚 <strong>Fase 2 liberada!</strong> As questões 11 a 20 estão disponíveis na aba Fase 2.
+  </div>
+  <div class="score-pnl" id="scorePnl">
+    <div class="sc-it"><span class="sc-lbl">Respondidas</span><span class="sc-val" id="scAns">0/10</span></div>
+    <div class="sc-sep"></div>
+    <div class="sc-it"><span class="sc-lbl">Pontos</span><span class="sc-val" id="scPts">—</span></div>
+    <div class="sc-sep"></div>
+    <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+  </div>
+  <div class="nav-tabs" id="navTabs"></div>
+  <div class="content" id="content"></div>
+</div>
+</div>
+
+<!-- DOCUMENT MODAL -->
+<div class="modal-ov" id="docModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-type" id="mType"></div>
+    <div class="modal-ttl" id="mTitle"></div>
+    <div id="mImgArea"></div>
+    <div id="mContent"></div>
+  </div>
+</div>
+
+<script>
+// ================================================================
+// ⚙️  FIREBASE — substitua pela URL do seu projeto
+// ================================================================
+const FB = 'https://olimpiada-mirim-2026-default-rtdb.firebaseio.com/olimpiada2026fase1';
+
+// ================================================================
+// EQUIPES
+// ================================================================
+const TEAMS = {
+  'Neandertais da Juréia':  {pass:'jureia2026',  members:['Evair','Luan','André'],                     teste:false},
+  'Os Exploradores':        {pass:'explora2026', members:['Joaquim','Marcos','Lucca'],                  teste:false},
+  'Nômades':                {pass:'nomades2026', members:['João Pedro','Kaique','Nicolas'],              teste:false},
+  'Tempo Cronológico':      {pass:'cronos2026',  members:['Maria Estela','Maria Alice','Luíza'],         teste:false},
+  'Sambaquis':              {pass:'sambaqui2026',members:['Miguel','Heloísa','Murillo'],                 teste:false},
+  'Historiadores':          {pass:'histori2026', members:['Marcelo','Henrique'],                         teste:false},
+  'Os Pensadores':          {pass:'pensa2026',   members:['João Pedro','Pedro Ernande','João Victor'],   teste:false},
+  'Trovão do Tempo':        {pass:'trovao2026',  members:['Rafaella','Samuel'],                          teste:false},
+  'Equipe Teste':           {pass:'teste2026',   members:['Professor'],                                  teste:true},
+  'admin':                  {pass:'professor2026',members:[],                                            teste:false},
+};
+const TESTE='Equipe Teste';
+
+// ================================================================
+// QUESTÕES (20 questões, 2 fases)
+// ================================================================
+const QUESTIONS = [
+  {id:1,phase:1,
+   intro:"Observe a imagem da Pesagem do Coração e leia o trecho do Livro dos Mortos.",
+   imgTitle:"Papiro de Ani — Pesagem do Coração (~1275 a.C.)",
+   imgDesc:"Cena do Livro dos Mortos: o deus Anúbis pesa o coração do morto contra a pluma da deusa Maet (Justiça). À direita, o deus Thoth registra o resultado. O monstro Ammit aguarda para devorar o coração dos que falharam.",
+   imgUrl:"https://commons.wikimedia.org/wiki/Special:FilePath/BD_Weighing_of_the_Heart.jpg?width=800",
+   imgCredit:"Museu Britânico, Londres. Papiro de Ani, Dinastia XIX, c. 1275 a.C.",
+   docType:"Texto religioso — Papiro",
+   docTitle:"Papiro de Ani — Livro dos Mortos (~1275 a.C.)",
+   transcr:"\"Ó meu coração, que me foi dado por minha mãe! Não te coloca contra mim como testemunha! Não te oponhas a mim perante os juízes! Pesado foi o meu coração na balança da verdade. Que meu nome seja divulgado para os que fazem as oferendas!\"",
+   glossary:"Maet: deusa da justiça e da verdade; sua pluma era usada para pesar o coração. Ammit: monstro que devorava os corações impuros.",
+   ficha:"Tipo: Papiro (texto + imagem religiosa) · Origem: Papiro de Ani, Livro dos Mortos, c. 1275 a.C. · Acervo: Museu Britânico, Londres.",
+   text:"Com base na imagem e no texto do Papiro de Ani, é correto afirmar que a religião egípcia:",
+   opts:[{"l":"A","t":"Desenvolveu elaborados rituais funerários e textos como o Livro dos Mortos para orientar o morto em sua jornada pelo além-vida, demonstrando a enorme importância da morte e da imortalidade na cultura egípcia.","s":4},
+    {"l":"B","t":"Possuía dimensão ética profunda: o morto deveria prestar contas de sua conduta em vida diante de um tribunal divino, onde o coração era pesado contra a pluma da justiça — revelando que o destino da alma dependia das ações praticadas em vida.","s":5},
+    {"l":"C","t":"Proibia o uso de imagens nos rituais religiosos, razão pela qual os sacerdotes usavam apenas textos escritos nos papiros para orientar os mortos em sua jornada.","s":1},
+    {"l":"D","t":"Era uma religião exclusiva dos faraós: apenas reis podiam ter acesso ao Livro dos Mortos e serem julgados pelos deuses após a morte.","s":0}]},
+  {id:2,phase:1,
+   intro:"Observe a imagem e leia o texto de Heródoto sobre o Nilo.",
+   imgTitle:"Vista aérea do Nilo — contraste entre o deserto e a faixa fértil",
+   imgDesc:"Imagem de satélite mostrando a estreita faixa verde às margens do Nilo contrastando com o deserto árido ao redor. A planície inundável representa apenas 4% do território egípcio, mas concentra quase toda a população e produção agrícola.",
+   imgUrl:"https://commons.wikimedia.org/wiki/Special:FilePath/Egypt.A2001275.1225.250m.jpg?width=800",
+   imgCredit:"NASA/MODIS. Imagem de satélite, domínio público.",
+   docType:"Texto histórico",
+   docTitle:"Heródoto, Histórias, Livro II (~440 a.C.)",
+   transcr:"\"O Egito é um dom do Nilo. Os egípcios, com a terra que recebem, não precisam esperar as chuvas como os outros povos: a cheia do rio vem por si mesma regar e fertilizar os campos, e depois recua. O Nilo, ao transbordar, deixa sobre os campos um limo negro e fértil que torna o solo extraordinariamente produtivo.\"",
+   glossary:"Limo: sedimento fértil depositado pelas águas do Nilo durante as cheias anuais.",
+   ficha:"Tipo: Texto histórico · Origem: Heródoto, Histórias, Livro II, c. 440 a.C. · Palavras-chave: Nilo, civilização egípcia, geografia.",
+   text:"A combinação da imagem com o texto de Heródoto permite compreender que o surgimento da civilização egípcia:",
+   opts:[{"l":"A","t":"A organização política dos faraós foi importante para administrar recursos, trabalhadores e colheitas, mas o desenvolvimento egípcio só pode ser compreendido em conjunto com as condições naturais do vale do Nilo.","s":4},
+    {"l":"B","t":"Ocorreu por acaso, já que o Egito era uma região pobre que só se desenvolveu após receber colonizadores de outras civilizações mediterrâneas mais avançadas.","s":0},
+    {"l":"C","t":"Esteve diretamente relacionado com as condições geográficas do vale do Nilo: as cheias anuais fertilizavam os campos no meio do deserto, tornando possível a agricultura abundante que sustentou uma sociedade complexa com excedente alimentar, divisão do trabalho e Estado centralizado.","s":5},
+    {"l":"D","t":"Foi facilitada pelo clima frio e úmido do Egito antigo, muito diferente do árido deserto atual, o que permitia o cultivo em toda a extensão do território egípcio.","s":1}]},
+  {id:3,phase:1,
+   intro:"Observe a pintura tumular de Nebamun.",
+   imgTitle:"Cena de caça de Nebamun nos pântanos (~1350 a.C.)",
+   imgDesc:"Pintura tumular egípcia. Nebamun aparece em pé num barco de papiro, acompanhado de sua esposa e filha. Ele é representado em tamanho maior do que os demais personagens. Pássaros, peixes e plantas do Nilo são representados com grande riqueza de detalhes.",
+   imgUrl:"https://commons.wikimedia.org/wiki/Special:FilePath/Maler_der_Grabkammer_des_Nebamun_001.jpg?width=800",
+   imgCredit:"Museu Britânico, Londres. Pintura tumular, Tebas, c. 1350 a.C.",
+   docType:"Pintura tumular",
+   docTitle:"Cena de caça de Nebamun nos pântanos do Nilo (~1350 a.C.)",
+   transcr:"Na pintura, Nebamun está representado em tamanho muito maior do que sua esposa e filha. Todos estão em um barco nos pântanos do Nilo. A cena decorava a tumba de Nebamun, um escriba e funcionário do governo egípcio — não um faraó.",
+   glossary:"Escriba: funcionário que sabia ler e escrever, com posição privilegiada na hierarquia egípcia.",
+   ficha:"Tipo: Pintura tumular · Origem: Tumba de Nebamun, Tebas, c. 1350 a.C. · Acervo: Museu Britânico, Londres.",
+   text:"A representação do escriba Nebamun em tamanho maior do que os demais personagens da pintura revela que:",
+   opts:[{"l":"A","t":"Os artistas egípcios não dominavam as técnicas de perspectiva e proporção, cometendo erros involuntários nas pinturas tumulares encomendadas pelos nobres.","s":1},
+    {"l":"B","t":"A pintura tumular seguia convenções próprias da arte egípcia e não buscava representar as pessoas de forma realista como numa fotografia; por isso, o tamanho das figuras pode indicar posição social.","s":4},
+    {"l":"C","t":"A diferença de tamanho indica que Nebamun era fisicamente muito maior do que sua esposa e filha, o que era um sinal de saúde e prosperidade na cultura egípcia.","s":0},
+    {"l":"D","t":"Na arte egípcia, o tamanho indica hierarquia — quanto mais importante o personagem, maior sua representação. Essa convenção revela uma sociedade profundamente hierarquizada, onde posição social determinava até a forma como as pessoas eram retratadas.","s":5}]},
+  {id:4,phase:1,
+   intro:"Observe a fotografia das pirâmides e leia os dados sobre sua construção.",
+   imgTitle:"As pirâmides de Gizé (~2560–2490 a.C.)",
+   imgDesc:"Fotografia das três grandes pirâmides de Gizé: Quéops (138m), Quéfren e Miquerinos. À direita, a Esfinge. As pirâmides ficam na borda do deserto, próximas à margem fértil do Nilo.",
+   imgUrl:"https://commons.wikimedia.org/wiki/Special:FilePath/Kheops-Pyramid.jpg?width=800",
+   imgCredit:"Fotografia: Nina Aldin Thune. Wikimedia Commons, domínio público.",
+   docType:"Texto histórico + dados arqueológicos",
+   docTitle:"Construção das pirâmides — Heródoto e arqueologia moderna",
+   transcr:"Heródoto (~440 a.C.): \"Para a construção da pirâmide foram necessários vinte anos de trabalho. Havia escritas na pirâmide, em egípcio, quanto foi gasto em rabanetes, alhos e cebolas para os trabalhadores.\"\nPesquisas modernas: os trabalhadores eram egípcios livres, organizados em equipes que se revezavam, recebendo alimentação, moradia, cerveja e cuidados médicos custeados pelo Estado. Estima-se 20.000 a 25.000 trabalhadores simultâneos.",
+   glossary:"",
+   ficha:"Tipo: Texto histórico + dados arqueológicos · Origem: Heródoto, Histórias, Livro II; sítio arqueológico de Gizé.",
+   text:"A construção das pirâmides de Gizé, analisada a partir desses documentos, evidencia que:",
+   opts:[{"l":"A","t":"Edificar as pirâmides exigiu um Estado sofisticado, capaz de mobilizar, alimentar, alojar e administrar dezenas de milhares de trabalhadores por décadas — o que revela não apenas o poder religioso dos faraós, mas também um sistema eficiente de coleta de recursos, planejamento e gestão do trabalho.","s":5},
+    {"l":"B","t":"As pirâmides foram construídas exclusivamente por escravos capturados em guerras, que trabalhavam sem receber alimentação ou salário, sendo a tese dos trabalhadores livres apenas uma invenção dos arqueólogos modernos.","s":1},
+    {"l":"C","t":"Heródoto descreveu com total precisão científica a construção das pirâmides, pois foi ao Egito pessoalmente e entrevistou os engenheiros responsáveis pela obra, sendo a fonte mais confiável sobre o assunto.","s":0},
+    {"l":"D","t":"As pirâmides expressam o poder político e religioso dos faraós, que podiam mobilizar grandes grupos de trabalhadores para construir suas tumbas monumentais, tornando visível em pedra a autoridade do governante sobre a sociedade.","s":4}]},
+  {id:5,phase:1,
+   intro:"Observe a Pedra de Roseta e leia a carta de Champollion.",
+   imgTitle:"A Pedra de Roseta (196 a.C.)",
+   imgDesc:"Estela de granodiorito com três escritas: hieroglífica (topo), demótica (meio) e grega (base). Encontrada em 1799 durante a expedição napoleônica. O mesmo decreto está escrito nos três sistemas.",
+   imgUrl:"https://commons.wikimedia.org/wiki/Special:FilePath/Rosetta_Stone_BW.jpeg?width=800",
+   imgCredit:"Museu Britânico, Londres. Estela, 114 × 72 cm, 196 a.C.",
+   docType:"Adaptação didática baseada em carta histórica",
+   docTitle:"Champollion anuncia a decifração dos hieróglifos (1822)",
+   transcr:"\"Consegui decifrar os hieróglifos egípcios comparando os três textos da Pedra de Roseta. Pude estabelecer que os hieróglifos não são apenas símbolos ideográficos, mas também fonéticos — representando sons além de ideias. Isso abre as portas de toda a história escrita do Egito Antigo.\" (Adaptação didática baseada na carta de Champollion à Academia, Paris, 27 set. 1822)",
+   glossary:"Fonético: que representa sons da fala. Ideográfico: que representa ideias ou objetos diretamente.",
+   ficha:"Tipo: Adaptação didática baseada em carta histórica · Origem: J.-F. Champollion, Paris, 1822 · Acervo da Pedra: Museu Britânico.",
+   text:"A Pedra de Roseta e sua decifração por Champollion em 1822 foram fundamentais para a história porque:",
+   opts:[{"l":"A","t":"Provaram que o idioma egípcio era idêntico ao grego, confirmando que as duas civilizações tinham origem comum no Mediterrâneo antigo.","s":1},
+    {"l":"B","t":"Permitiram o acesso direto aos textos produzidos pelos próprios egípcios — religiosos, administrativos, científicos e literários —, transformando radicalmente a compreensão dessa civilização: em vez de depender apenas de relatos externos, os historiadores passaram a ouvir a voz dos próprios egípcios registrada em seus escritos.","s":5},
+    {"l":"C","t":"Mostraram que os hieróglifos não tinham nenhum significado real, sendo apenas decoração artística usada pelos sacerdotes para embelezar os templos e as tumbas.","s":0},
+    {"l":"D","t":"A descoberta da Pedra de Roseta ocorreu no contexto da expedição napoleônica ao Egito, mostrando que objetos antigos circularam também em situações de guerra e domínio europeu, mas sua importância histórica está principalmente na decifração dos hieróglifos.","s":4}]},
+  {id:6,phase:1,
+   intro:"Observe a fotografia da Grande Mesquita de Djenné e leia o texto.",
+   imgTitle:"Grande Mesquita de Djenné, Mali (séc. XIII)",
+   imgDesc:"A maior construção em adobe (barro cru) do mundo. Localizada em Djenné, cidade do Império do Mali. Três minaretes e capacidade para mais de 3.000 fiéis. Os habitantes realizam anualmente um mutirão coletivo para reaplicar o reboco de argila. Patrimônio Mundial UNESCO.",
+   imgUrl:"https://commons.wikimedia.org/wiki/Special:FilePath/Great_Mosque_of_Djenn%C3%A9_1.jpg?width=800",
+   imgCredit:"Fotografia: Andy Gilham. Wikimedia Commons, CC BY-SA 3.0.",
+   docType:"Fonte material — arquitetura",
+   docTitle:"Grande Mesquita de Djenné e o Império do Mali (séc. XIII–XVI)",
+   transcr:"A Grande Mesquita de Djenné é a maior construção em adobe do mundo, localizada na cidade de Djenné, no atual Mali. A cidade foi um dos mais importantes centros comerciais e intelectuais do Império do Mali (séc. XIII–XVI). Ali se cruzavam rotas que transportavam ouro, sal e marfim. A mesquita é mantida pela comunidade com um festival anual para reaplicar o reboco de argila — tradição que preserva tanto o edifício quanto o vínculo comunitário.",
+   glossary:"Adobe: tijolo de barro cru secado ao sol. Minarete: torre de onde o chamado à oração é anunciado.",
+   ficha:"Tipo: Fonte material (arquitetura) · Origem: Grande Mesquita de Djenné, séc. XIII; reconstruída em 1907 · Patrimônio Mundial UNESCO.",
+   text:"A Grande Mesquita de Djenné, como fonte material histórica, permite compreender que:",
+   opts:[{"l":"A","t":"As cidades africanas medievais eram apenas postos de passagem para as caravanas árabes, sem população permanente ou organização urbana sofisticada.","s":1},
+    {"l":"B","t":"O Império do Mali, com governantes muçulmanos, desenvolveu cidades como Djenné e Timbuktu, importantes centros de comércio e saber na África medieval, atraindo viajantes e estudiosos de várias regiões.","s":4},
+    {"l":"C","t":"As sociedades africanas medievais possuíam capacidade técnica e organização social para construir monumentos sofisticados, além de uma vida urbana complexa com comércio, religião e vínculo comunitário — desafiando visões que negam a existência de civilizações na África pré-colonial.","s":5},
+    {"l":"D","t":"A arquitetura em adobe foi ensinada aos africanos pelos comerciantes árabes, que trouxeram da Arábia todas as técnicas de construção usadas no Império do Mali.","s":0}]},
+  {id:7,phase:1,
+   intro:"Observe a fotografia da Estela de Hamurábi e leia a seleção de leis.",
+   imgTitle:"Estela de Hamurábi (~1754 a.C.)",
+   imgDesc:"Estela de diorita negra, 2,25m de altura. No topo, o deus Sol Shamash entrega as leis ao rei Hamurábi. Abaixo, 282 leis em cuneiforme acadiano. Encontrada em Susa, atualmente no Museu do Louvre.",
+   imgUrl:"https://commons.wikimedia.org/wiki/Special:FilePath/Milkau_Oberer_Teil_der_Stele_mit_dem_Gesetzescode_des_Hammurapi_369-2.jpg?width=500",
+   imgCredit:"Museu do Louvre, Paris. Estela, 2,25 m, c. 1754 a.C.",
+   docType:"Fonte material + código legal",
+   docTitle:"Estela de Hamurábi — seleção de leis (~1754 a.C.)",
+   transcr:"Lei 196: Se um homem livre arrancar o olho de outro homem livre, seu olho será arrancado.\nLei 198: Se arrancar o olho de um liberto, pagará uma mina de prata.\nLei 199: Se arrancar o olho do escravo de outro, pagará metade do preço do escravo.\nLei 229: Se um arquiteto construir uma casa e ela cair, matando o proprietário, o arquiteto será morto.",
+   glossary:"Mina de prata: unidade monetária mesopotâmica. Liberto: pessoa que saiu da escravidão mas sem todos os direitos dos livres.",
+   ficha:"Tipo: Fonte material (estela) + código legal · Origem: Código de Hamurábi, Babilônia, c. 1754 a.C. · Acervo: Museu do Louvre.",
+   text:"A análise combinada da estela e das leis de Hamurábi revela que:",
+   opts:[{"l":"A","t":"O Código de Hamurábi estabelecia punições proporcionais ao crime — \"olho por olho, dente por dente\" —, demonstrando que a Mesopotâmia possuía um sistema jurídico codificado e escrito, inovação importante para organizar a vida em sociedade.","s":4},
+    {"l":"B","t":"A estela foi criada apenas para fins decorativos nos templos babilônicos, sem que as leis nela gravadas fossem efetivamente aplicadas no cotidiano da Mesopotâmia.","s":0},
+    {"l":"C","t":"O Código de Hamurábi foi o primeiro conjunto de leis da história e influenciou diretamente todas as constituições e sistemas jurídicos modernos de todo o mundo.","s":1},
+    {"l":"D","t":"A lei mesopotâmica não era igualitária — a mesma ação recebia punições diferentes conforme a posição social da vítima; além disso, a imagem do deus Shamash entregando as leis ao rei legitimava o poder do governante ao apresentá-lo como enviado divino.","s":5}]},
+  {id:8,phase:1,
+   intro:"Observe o osso oracular e leia o texto sobre as inscrições da Dinastia Shang.",
+   imgTitle:"Osso oracular da Dinastia Shang (~1200 a.C.)",
+   imgDesc:"Carapaça de tartaruga com inscrições em caracteres chineses antigos. Os adivinhos da corte aplicavam calor ao osso e interpretavam as rachaduras como mensagens dos antepassados. Perguntas: guerras, colheitas, saúde do rei.",
+   imgUrl:"https://commons.wikimedia.org/wiki/Special:FilePath/Shang_dynasty_inscribed_tortoise_plastron.jpg?width=800",
+   imgCredit:"Museu Nacional do Palácio, Taipei. Dinastia Shang, c. 1200 a.C.",
+   docType:"Fonte material — artefato arqueológico",
+   docTitle:"Ossos oraculares da Dinastia Shang, China (~1200 a.C.)",
+   transcr:"As inscrições nos ossos oraculares constituem um dos sistemas de escrita mais antigos da China. Já foram encontrados mais de 150.000 fragmentos, que registram: decisões militares, previsões sobre colheitas, diagnósticos de doenças reais, nomes de cidades e regiões, calendários e cerimônias religiosas.",
+   glossary:"Dinastia Shang: primeira dinastia chinesa documentada arqueologicamente (c. 1600–1046 a.C.).",
+   ficha:"Tipo: Fonte material (artefato) · Origem: Sítios arqueológicos de Anyang, China, c. 1200 a.C. · Acervo: Museu Nacional do Palácio, Taipei.",
+   text:"Os ossos oraculares da China Antiga são fontes históricas fundamentais porque:",
+   opts:[{"l":"A","t":"Registram as principais preocupações políticas, militares e cotidianas da corte chinesa ao mesmo tempo que representam um dos sistemas de escrita mais antigos da Ásia — evidenciando que política e religião estavam entrelaçados, e que a China já era uma civilização complexa e letrada há mais de três mil anos.","s":5},
+    {"l":"B","t":"Provam que os chineses antigos eram supersticiosos e tomavam todas as decisões baseados em magia, diferente das civilizações ocidentais que usavam a razão desde a Antiguidade.","s":0},
+    {"l":"C","t":"Mostram que a escrita chinesa antiga era usada apenas para rituais religiosos, sem nenhuma função administrativa ou política no Estado da Dinastia Shang.","s":1},
+    {"l":"D","t":"São um dos sistemas de escrita mais antigos da Ásia, evidenciando que a China da Dinastia Shang já possuía uma tradição letrada há mais de três mil anos, demonstrando o elevado nível de sofisticação intelectual e administrativa dessa civilização.","s":4}]},
+  {id:9,phase:1,
+   intro:"Observe a máscara funerária maia e leia o trecho do Popol Vuh.",
+   imgTitle:"Máscara funerária maia de jade — Calakmul (~700 d.C.)",
+   imgDesc:"Máscara mortuária com mais de 340 peças de jade, concha e obsidiana. Cobria o rosto de um soberano maia. O jade era sagrado — associado à fertilidade e à vida. Encontrada na tumba real de Calakmul.",
+   imgUrl:"https://commons.wikimedia.org/wiki/Special:FilePath/Jade_mosaic_mask%2C_Calakmul%2C_Mexico.jpg?width=700",
+   imgCredit:"Museu Nacional de Antropologia, Cidade do México. Calakmul, c. 700 d.C.",
+   docType:"Fonte material + texto sagrado",
+   docTitle:"Máscara maia de jade e trecho do Popol Vuh",
+   transcr:"Popol Vuh (livro sagrado maia, séc. XVI, baseado em tradições anteriores):\n\"Somente o céu existia; o rosto da terra ainda não aparecia. Então vieram a palavra, a conversa e a reflexão dos criadores: 'Como devemos fazer para que seja visto o amanhecer?' [...] A terra foi criada quando eles pensaram 'Terra', e logo foi feita.\"",
+   glossary:"Popol Vuh: \"Livro do Conselho\", em língua quiché (maia). Jade: pedra preciosa verde considerada sagrada pelos maias.",
+   ficha:"Tipo: Fonte material (máscara) + texto sagrado · Origem: Máscara — Calakmul, México, c. 700 d.C.; Popol Vuh — séc. XVI.",
+   text:"A análise combinada da máscara e do texto sagrado maia permite compreender que:",
+   opts:[{"l":"A","t":"As civilizações pré-colombianas não tinham nenhuma sofisticação tecnológica antes da chegada dos europeus, sendo a máscara de jade uma exceção que prova a influência de artesãos asiáticos nas Américas.","s":1},
+    {"l":"B","t":"As civilizações pré-colombianas produziram elaborados sistemas de pensamento religioso e cosmológico, além de objetos materiais de grande sofisticação técnica e simbólica — evidências que desafiam qualquer visão que as apresente como primitivas ou sem cultura antes da colonização europeia.","s":5},
+    {"l":"C","t":"O Popol Vuh foi registrado por escrito no período colonial, mas preserva tradições orais maias anteriores, exigindo leitura crítica sobre permanências culturais e transformações após a chegada dos europeus.","s":4},
+    {"l":"D","t":"A máscara de jade foi feita exclusivamente para ser exportada para a Europa como objeto decorativo, mostrando que existia comércio entre a civilização maia e as civilizações mediterrâneas da Antiguidade.","s":0}]},
+  {id:10,phase:1,
+   intro:"Observe o quipu incaico e leia o texto sobre seu uso no Império Inca.",
+   imgTitle:"Quipu incaico (~séc. XV d.C.)",
+   imgDesc:"Objeto de cordas e nós utilizado pelo Império Inca para registro de informações: censos, tributos, calendários. Feito de fibras de algodão ou lã de alpaca. Os nós representam números em sistema decimal. Especialistas (quipucamayos) criavam e interpretavam os quipus.",
+   imgUrl:"https://commons.wikimedia.org/wiki/Special:FilePath/Quipu.jpg?width=800",
+   imgCredit:"Museu Larco, Lima, Peru. Quipu, séc. XV d.C.",
+   docType:"Fonte material — artefato arqueológico",
+   docTitle:"Quipu incaico (~séc. XV d.C.) — Império Inca",
+   transcr:"O quipu era o principal sistema de registro do Império Inca (~1438–1533 d.C.). Em vez de escrita alfabética, usava nós em cordas de diferentes cores e espessuras. Os quipucamayos eram funcionários do Estado responsáveis por ler e criar esses registros. O Império Inca administrou um território de mais de 4.000 km de extensão — da Colômbia ao Chile atual — com apenas os quipus como sistema de registro.",
+   glossary:"Quipucamayo: especialista inca em quipus. Quéchua: língua do povo inca.",
+   ficha:"Tipo: Fonte material (artefato) · Origem: Quipu, Império Inca, séc. XV d.C. · Acervo: Museu Larco, Lima.",
+   text:"O quipu incaico, como fonte material, é um exemplo importante para o estudo das civilizações antigas porque:",
+   opts:[{"l":"A","t":"Prova que os incas eram tecnologicamente inferiores a outras civilizações antigas, pois não conseguiram desenvolver um sistema de escrita alfabética, dependendo de um método primitivo de nós para registrar informações.","s":1},
+    {"l":"B","t":"Mostra que o Império Inca não tinha organização política sofisticada, pois todo Estado verdadeiramente complexo sempre desenvolve escrita alfabética para funcionar adequadamente.","s":0},
+    {"l":"C","t":"Mostra que o Império Inca desenvolveu um sistema eficiente de registro e administração, mesmo sem utilizar escrita alfabética — evidência de que as civilizações americanas encontraram soluções próprias e sofisticadas para governar grandes territórios.","s":4},
+    {"l":"D","t":"Demonstra que diferentes civilizações encontraram soluções diversas para o mesmo desafio — registrar informações —, desafiando a ideia de que a escrita alfabética é a única forma válida; o Império Inca administrou um território imenso com esse sistema próprio.","s":5}]},
+  {id:11,phase:2,
+   intro:"Observe o busto de Péricles e leia o trecho de sua Oração Fúnebre.",
+   imgTitle:"Busto de Péricles — cópia romana (~séc. II d.C.)",
+   imgDesc:"Busto em mármore de Péricles com capacete coríntio. Cópia romana de original grego (~430 a.C.). Péricles governou Atenas durante o chamado 'Século de Péricles' (461–429 a.C.).",
+   imgUrl:"https://commons.wikimedia.org/wiki/Special:FilePath/0_P%C3%A9ricl%C3%A8s_-_Mus%C3%A9e_du_Vatican_%281%29.jpg?width=600",
+   imgCredit:"Museu Pio-Clementino, Vaticano. Mármore, c. séc. II d.C.",
+   docType:"Discurso histórico",
+   docTitle:"Tucídides, Oração Fúnebre de Péricles (~431 a.C.)",
+   transcr:"\"Nossa constituição é chamada democracia porque o poder não está nas mãos de uma minoria, mas do povo inteiro. Quando se trata de resolver disputas, todos são iguais perante a lei; quando se trata de escolher alguém para um cargo público, o que conta não é a classe a que pertence, mas sua capacidade.\"",
+   glossary:"Pólis: cidade-estado grega. Constituição: conjunto de leis que organiza o poder de um Estado.",
+   ficha:"Tipo: Discurso histórico (registrado por Tucídides) · Origem: Péricles, Atenas, c. 431 a.C.",
+   text:"O discurso de Péricles sobre a democracia ateniense, analisado criticamente, revela que:",
+   opts:[{"l":"A","t":"O discurso de Péricles apresenta a democracia ateniense como um regime que garantia igualdade jurídica e valorizava o mérito acima da origem social no acesso aos cargos — inovações políticas que influenciaram o pensamento democrático posterior.","s":4},
+    {"l":"B","t":"Péricles governou Atenas de forma ditatorial, usando o discurso da democracia apenas para esconder sua concentração de poder, enganando os atenienses com palavras bonitas.","s":1},
+    {"l":"C","t":"A democracia ateniense foi criada pelos romanos, que ensinaram os gregos a organizar um sistema político mais justo do que a tirania que governava as cidades gregas anteriormente.","s":0},
+    {"l":"D","t":"A democracia ateniense, embora inovadora para sua época, era restrita: participavam apenas cidadãos homens livres nascidos em Atenas — excluindo mulheres, escravos e estrangeiros. O discurso revela tanto as inovações quanto os limites do sistema.","s":5}]},
+  {id:12,phase:2,
+   intro:"Observe a ânfora grega com cenas do cotidiano ateniense.",
+   imgTitle:"Ânfora ática de figuras negras — mulheres tecelãs (~550–530 a.C.)",
+   imgDesc:"Cerâmica ática. Um lado: mulheres trabalhando em teares, dentro de casa. Outro lado: homens em cena de banquete e praça pública. A separação espacial de gênero é um tema frequente na cerâmica grega.",
+   imgUrl:"https://commons.wikimedia.org/wiki/Special:FilePath/Amphora_weaving_Met_31.11.10.jpg?width=600",
+   imgCredit:"Metropolitan Museum of Art, Nova York. Cerâmica ática, c. 550–530 a.C.",
+   docType:"Fonte material — cerâmica",
+   docTitle:"Ânfora ática de figuras negras (~550–530 a.C.)",
+   transcr:"A ânfora era suporte artístico que documentava o cotidiano ateniense. Nessa peça, a separação de espaços entre homens e mulheres é explícita: as mulheres aparecem sistematicamente no interior das casas (gineceu), enquanto os homens ocupam os espaços públicos (ágora, simpósios). O vasilhame data do período arcaico, anterior ao apogeu da democracia clássica.",
+   glossary:"Gineceu: parte da casa reservada às mulheres. Ágora: praça pública, centro da vida política.",
+   ficha:"Tipo: Fonte material (cerâmica) · Origem: Ânfora ática, c. 550–530 a.C. · Acervo: Metropolitan Museum of Art, Nova York. Nota: peça do período arcaico.",
+   text:"A análise dessa ânfora como fonte histórica revela aspectos da sociedade ateniense arcaica e clássica:",
+   opts:[{"l":"A","t":"O espaço era profundamente marcado pelo gênero: às mulheres era reservado o espaço doméstico (gineceu), enquanto os homens ocupavam o espaço público — evidência de que a democracia ateniense excluía a metade feminina da população da vida política e pública.","s":5},
+    {"l":"B","t":"As mulheres atenienses tinham plena liberdade de circular pela cidade, mas preferiam trabalhar em casa por tradição cultural, sem nenhuma proibição legal que as impedisse de participar da vida pública.","s":0},
+    {"l":"C","t":"A cerâmica grega não é uma fonte confiável para estudar a sociedade, pois os artistas escolhiam temas aleatoriamente e sem nenhuma relação com a vida real dos atenienses.","s":1},
+    {"l":"D","t":"A produção têxtil revela que as mulheres tinham papel importante na vida doméstica e econômica ateniense, mas isso não significava igualdade política nem superioridade social em relação aos homens.","s":4}]},
+  {id:13,phase:2,
+   intro:"Observe a ágora de Atenas e leia o texto de Platão.",
+   imgTitle:"Stoa de Átalo — referência visual da ágora de Atenas",
+   imgDesc:"Fotografia da Stoa de Átalo, na ágora de Atenas. Nota: a Stoa foi construída no séc. II a.C. (posterior a Platão) e reconstruída em 1953–1956. Usada aqui como referência visual do espaço público da pólis grega. A ágora era o coração político, comercial e filosófico da pólis.",
+   imgUrl:"https://commons.wikimedia.org/wiki/Special:FilePath/Athenian_Agora_-_Stoa_of_Attalos.jpg?width=800",
+   imgCredit:"Escola Americana de Estudos Clássicos em Atenas.",
+   docType:"Texto filosófico",
+   docTitle:"Platão, A República, Livro II (~380 a.C.)",
+   transcr:"\"Uma cidade nasce, eu penso, porque nenhum de nós é autossuficiente: todos nós temos muitas necessidades que não conseguimos suprir sozinhos. Assim, uma pessoa convoca outra por uma necessidade, outra por outra diferente, e quando reuniram muitos colaboradores em um único lugar, a esse conjunto de pessoas damos o nome de cidade.\"",
+   glossary:"",
+   ficha:"Tipo: Texto filosófico + fonte visual · Origem: Platão, A República, Livro II, c. 380 a.C.",
+   text:"Ao explicar por que as cidades surgem, Platão argumenta que:",
+   opts:[{"l":"A","t":"As cidades foram fundadas por grandes heróis e guerreiros que reuniram povos dispersos e criaram leis para protegê-los de inimigos externos, sendo a guerra a principal razão do surgimento das pólis gregas.","s":0},
+    {"l":"B","t":"A pólis emerge da necessidade humana de cooperação: como nenhuma pessoa é autossuficiente, os seres humanos se reúnem para suprir necessidades que sozinhos não conseguem satisfazer — concepção que funda a vida política na interdependência e posiciona a cidade como realização da natureza social do ser humano.","s":5},
+    {"l":"C","t":"As cidades gregas surgiram apenas por razões econômicas: o comércio marítimo exigia pontos de apoio no litoral, e as pólis foram criadas pelos mercadores fenícios como entrepostos comerciais no Mediterrâneo.","s":1},
+    {"l":"D","t":"Platão defende que as cidades devem ser governadas por filósofos, pois o povo comum não tem capacidade de tomar decisões políticas corretas sem orientação de quem conhece a verdade.","s":4}]},
+  {id:14,phase:2,
+   intro:"Observe o busto de Sólon e leia o trecho de Plutarco.",
+   imgTitle:"Busto de Sólon — cópia romana (~séc. I–II d.C.)",
+   imgDesc:"Busto em mármore identificado como Sólon (c. 638–558 a.C.), legislador e estadista ateniense. Suas reformas de 594 a.C. são consideradas o primeiro passo em direção à democracia em Atenas.",
+   imgUrl:"https://commons.wikimedia.org/wiki/Special:FilePath/Solon%2C_Athenian_lawgiver.jpg?width=500",
+   imgCredit:"Museu Napoli. Cópia romana, séc. I–II d.C.",
+   docType:"Texto biográfico (fonte posterior)",
+   docTitle:"Plutarco, Vida de Sólon (~100 d.C.) — relato posterior",
+   transcr:"\"Sólon aboliu todas as dívidas, tanto as públicas quanto as privadas — medida que os atenienses chamaram de 'sacudida de encargos'. [...] Dividiu o povo em quatro classes segundo a renda anual. Às três primeiras classes deu acesso a todos os cargos; à quarta, a dos tetes (os mais pobres), deu apenas o direito de participar das assembleias e tribunais. Antes de Sólon, apenas os nobres podiam ocupar qualquer cargo.\"\nNota: Plutarco escreveu cerca de 600 anos após Sólon — seu relato deve ser lido criticamente.",
+   glossary:"Eupátridas: nobreza ateniense. Tetes: a classe mais pobre dos cidadãos livres.",
+   ficha:"Tipo: Texto biográfico (fonte posterior) · Origem: Plutarco, Vida de Sólon, c. 100 d.C. Atenção: escrito ~600 anos após Sólon.",
+   text:"As reformas de Sólon em Atenas (~594 a.C.) revelam que a democracia ateniense:",
+   opts:[{"l":"A","t":"As reformas de Sólon representaram um avanço ao abolir a escravidão por dívidas e criar mecanismos de participação popular, mostrando como líderes políticos podem promover mudanças estruturais importantes nas sociedades.","s":4},
+    {"l":"B","t":"Nunca existiu de verdade em Atenas, sendo apenas um discurso de propaganda usado pelos nobres para convencer o povo de que participava do governo, enquanto a aristocracia mantinha o poder real.","s":0},
+    {"l":"C","t":"Foi um processo gradual e contraditório: Sólon avançou ao substituir o critério de nascimento pelo de renda para o acesso político e ao abolir a escravidão por dívidas — mas manteve a desigualdade baseada na riqueza, revelando que democracia é conquista histórica, não criação instantânea.","s":5},
+    {"l":"D","t":"Prejudicou os atenienses pobres, pois ao abolir as dívidas sem distribuir terras, deixou os agricultores sem recursos e forçou muitos a migrar para outras cidades gregas.","s":1}]},
+  {id:15,phase:2,
+   intro:"Observe a escultura do Discóbolo e leia o texto sobre os Jogos Olímpicos.",
+   imgTitle:"Discóbolo de Míron (~450 a.C.) — cópia romana em mármore",
+   imgDesc:"Escultura representando um atleta lançando o disco. Original em bronze de Míron (~450 a.C.), perdido; esta é cópia romana em mármore. O atleta está nu — padrão nos jogos olímpicos antigos. A pose captura o instante de máxima tensão.",
+   imgUrl:"https://commons.wikimedia.org/wiki/Special:FilePath/Greek_statue_discus_thrower.jpg?width=600",
+   imgCredit:"Museu Nazionale Romano, Roma. Cópia romana em mármore do original de Míron, c. 450 a.C.",
+   docType:"Fonte material — escultura + contexto histórico",
+   docTitle:"Discóbolo de Míron + os Jogos Olímpicos antigos",
+   transcr:"Os Jogos Olímpicos eram realizados em Olímpia a cada quatro anos, em honra a Zeus. Durante o período dos jogos, uma trégua sagrada (ekecheiria) suspendia todas as guerras entre as cidades gregas. Os atletas competiam nus. O vencedor recebia apenas uma coroa de ramos de oliveira — mas conquistava glória imortal, celebrada em poemas como as Odes de Píndaro.",
+   glossary:"Ekecheiria: trégua sagrada dos Jogos Olímpicos. Oliveira: árvore sagrada de Atenas, símbolo de paz e vitória.",
+   ficha:"Tipo: Fonte material (escultura) + dados históricos · Origem: Discóbolo de Míron, c. 450 a.C.",
+   text:"A análise do Discóbolo e dos Jogos Olímpicos da Antiguidade permite compreender que:",
+   opts:[{"l":"A","t":"Os Jogos Olímpicos eram uma importante celebração religiosa dedicada a Zeus que, ao reunir atletas de diferentes cidades, criava também um momento de trégua sagrada entre pólis normalmente envolvidas em rivalidades e conflitos.","s":4},
+    {"l":"B","t":"O Discóbolo prova que os gregos antigos eram fisicamente superiores às pessoas da atualidade, pois seu sistema educacional produzia atletas muito mais perfeitos do que os de qualquer outra época.","s":1},
+    {"l":"C","t":"Os jogos foram criados por Péricles para aumentar o prestígio de Atenas sobre as demais cidades gregas, usando as competições como instrumento de dominação política e cultural.","s":0},
+    {"l":"D","t":"Os jogos articulavam religião (homenagem a Zeus), política (trégua sagrada entre cidades em guerra) e valores culturais (ideal de beleza e virtude no corpo masculino nu); o Discóbolo é expressão desse ideal, capturando o movimento perfeito do atleta como símbolo da excelência grega.","s":5}]},
+  {id:16,phase:2,
+   intro:"Observe o busto de Aristóteles e leia o trecho de sua obra Política.",
+   imgTitle:"Busto de Aristóteles — cópia romana (~séc. I–II d.C.)",
+   imgDesc:"Busto em mármore identificado como Aristóteles (384–322 a.C.), filósofo grego. Discípulo de Platão e tutor do jovem Alexandre, o Grande. Fundou o Liceu em Atenas. Considerado um dos mais influentes pensadores da história ocidental.",
+   imgUrl:"https://commons.wikimedia.org/wiki/Special:FilePath/Aristotle_Altemps_Inv8575.jpg?width=600",
+   imgCredit:"Museu Nazionale Romano, Roma. Cópia romana, c. séc. I–II d.C.",
+   docType:"Texto filosófico",
+   docTitle:"Aristóteles, Política, Livro I (~335 a.C.)",
+   transcr:"\"É evidente, portanto, que alguns homens são livres por natureza, e outros, escravos; e para estes a escravidão é tanto conveniente como justa. [...] O escravo é propriedade de seu senhor e, como parte que é dele, possui existência e alguma capacidade de raciocínio, mas não a plenamente desenvolve.\"",
+   glossary:"",
+   ficha:"Tipo: Texto filosófico · Origem: Aristóteles, Política, Livro I, c. 335 a.C.",
+   text:"O texto de Aristóteles, ao afirmar que a escravidão é \"conveniente e justa por natureza\", é uma fonte histórica importante porque:",
+   opts:[{"l":"A","t":"Evidencia que a escravidão não era apenas uma prática econômica, mas também estava legitimada pelo mais influente filósofo grego — alerta para a análise crítica de qualquer texto histórico, inclusive dos 'clássicos': ideias filosóficas podem naturalizar e justificar desigualdades sociais profundas.","s":5},
+    {"l":"B","t":"A escravidão era uma instituição amplamente presente e aceita em toda a sociedade grega, inclusive entre filósofos influentes, evidenciando que desenvolvimento filosófico não implica visão igualitária das relações sociais.","s":4},
+    {"l":"C","t":"A afirmação de Aristóteles sobre a escravidão não deve ser levada a sério como documento histórico, pois ele estava claramente equivocado e sua teoria foi logo rejeitada pelos próprios atenienses.","s":1},
+    {"l":"D","t":"Aristóteles defende a escravidão somente para prisioneiros de guerra não-gregos, nunca para os próprios gregos, mostrando que a Grécia Antiga tinha um sistema escravista controlado e humanitário.","s":0}]},
+  {id:17,phase:2,
+   intro:"Observe a fotografia do Parthenon e leia os documentos sobre sua construção.",
+   imgTitle:"O Parthenon, Atenas (~447–432 a.C.)",
+   imgDesc:"Templo dedicado à deusa Atena, construído na Acrópole entre 447 e 432 a.C. Dimensões: 69,5 m × 30,9 m, com 46 colunas dóricas. As esculturas do frontão representavam o nascimento de Atena.",
+   imgUrl:"https://commons.wikimedia.org/wiki/Special:FilePath/The_Parthenon_in_Athens.jpg?width=800",
+   imgCredit:"Fotografia: Steve Swayne, CC BY 2.0. Acrópole de Atenas.",
+   docType:"Fonte material (arquitetura) + texto histórico",
+   docTitle:"O Parthenon e a construção de Péricles",
+   transcr:"Plutarco (~100 d.C.): \"Os edifícios eram de imponente grandeza e beleza inimitável. A despesa levantou dúvidas: afirmava-se na Assembleia que Péricles tinha desonrado o povo ao transferir para Atenas o tesouro da Liga de Delos.\"\nDado histórico: o Parthenon custou ~469 talentos de prata — grande parte das contribuições compulsórias das cidades aliadas.",
+   glossary:"Liga de Delos: aliança de cidades gregas contra a Pérsia; Atenas controlava o tesouro.",
+   ficha:"Tipo: Fonte material (arquitetura) + texto histórico · Origem: Parthenon, Atenas, 447–432 a.C.; Plutarco, Vida de Péricles.",
+   text:"O Parthenon, analisado como fonte material e histórica, pode ser compreendido como:",
+   opts:[{"l":"A","t":"O Parthenon era um templo dedicado à deusa Atena e expressava a religiosidade e a identidade cívica dos atenienses, embora sua construção também estivesse ligada ao poder político e econômico de Atenas.","s":4},
+    {"l":"B","t":"Um monumento que articula múltiplas dimensões: religiosa (templo de Atena), estética (símbolo máximo da arquitetura clássica) e política (símbolo do poder imperial de Atenas, construído com recursos das cidades aliadas da Liga de Delos) — compreendê-lo apenas como obra de arte ignora seu papel como instrumento de hegemonia política ateniense.","s":5},
+    {"l":"C","t":"Um monumento construído inteiramente por escravos, sem nenhuma participação de trabalhadores livres, o que contradiz a imagem democrática que Péricles queria transmitir com a obra.","s":1},
+    {"l":"D","t":"O Parthenon foi construído pelos romanos durante a dominação de Atenas, sendo portanto um símbolo do poder imperial romano sobre a Grécia, e não da democracia ateniense.","s":0}]},
+  {id:18,phase:2,
+   intro:"Observe o fresco de Pompeia e leia o fragmento de Sáfo.",
+   imgTitle:"Fresco 'Sáfo' — Pompeia (~50 a.C.)",
+   imgDesc:"Fresco romano encontrado em Pompeia, identificado como Sáfo pela presença de tabuinhas de escrita. A jovem usa joias douradas. Acervo: Museu Arqueológico Nacional de Nápoles. A identificação com Sáfo é debatida, mas representa a ideia de mulher intelectual no mundo greco-romano.",
+   imgUrl:"https://commons.wikimedia.org/wiki/Special:FilePath/Pompeii_-_Portrait_of_a_young_woman_%28Sappho%29.jpg?width=600",
+   imgCredit:"Museu Arqueológico Nacional de Nápoles. Fresco de Pompeia, c. 50 a.C.",
+   docType:"Fonte material (fresco) + poesia lírica",
+   docTitle:"Sáfo de Lesbos — Fragmento 31 (~600 a.C.)",
+   transcr:"\"Parece-me igual aos deuses aquele que se senta diante de ti e te ouve de perto falar docemente e sorrir de modo encantador. [...] Quando te vejo, a voz me falha na língua, um fogo sutil corre sob minha pele, nada veem meus olhos, os ouvidos me zumbem, o suor me cobre, um tremor me toma toda...\"",
+   glossary:"Sáfo: poetisa grega da ilha de Lesbos (~630–570 a.C.). Dirigia uma escola para jovens mulheres onde ensinava poesia, música e dança.",
+   ficha:"Tipo: Fonte material (fresco) + poesia lírica · Origem: Fresco, Pompeia, c. 50 a.C.; Sáfo, Fragmento 31, c. 600 a.C.",
+   text:"A análise combinada do fresco e da poesia de Sáfo é uma fonte histórica importante porque:",
+   opts:[{"l":"A","t":"Prova que as mulheres gregas antigas eram completamente livres e iguais aos homens, podendo circular pelo espaço público, escrever poesia e participar da vida política de Atenas sem nenhuma restrição.","s":1},
+    {"l":"B","t":"Sáfo foi uma das primeiras poetisas do mundo ocidental, mostrando que, apesar das restrições impostas às mulheres na Grécia Antiga, algumas conseguiram se destacar na literatura e nas artes, sendo reconhecidas ainda em vida.","s":4},
+    {"l":"C","t":"Representa uma das raríssimas vozes femininas que chegaram até nós da Grécia Antiga — ao criar e dirigir uma escola poética em Lesbos, Sáfo construiu um espaço de criação intelectual feminina que desafia a invisibilidade histórica das mulheres em sociedades patriarcais.","s":5},
+    {"l":"D","t":"O fresco de Pompeia prova que Sáfo era famosa no mundo romano por suas habilidades comerciais e não por sua poesia, sendo a história de sua obra literária uma invenção dos filólogos modernos.","s":0}]},
+  {id:19,phase:2,
+   intro:"Observe a pintura de David e leia o trecho da Apologia de Sócrates.",
+   imgTitle:"A Morte de Sócrates — Jacques-Louis David, 1787",
+   imgDesc:"Pintura neoclássica representando o momento em que Sócrates, condenado à morte por Atenas, está prestes a beber cicuta. Ao fundo, discípulos em luto. Sócrates aponta para o céu com um dedo, simbolizando sua convicção filosófica.",
+   imgUrl:"https://commons.wikimedia.org/wiki/Special:FilePath/David_-_The_Death_of_Socrates.jpg?width=800",
+   imgCredit:"Metropolitan Museum of Art, Nova York. Óleo sobre tela, 129,5 × 196,2 cm, 1787.",
+   docType:"Pintura + texto histórico",
+   docTitle:"Platão, Apologia de Sócrates (~399 a.C.)",
+   transcr:"\"Atenienses: provavelmente pensais que fui condenado por falta de palavras com que vos persuadir. Não é assim. Fui condenado por falta, não de palavras, mas de audácia e impudência [...]. Prefiro morrer depois de me defender desta maneira a viver daquela forma.\"\nContexto: Sócrates foi julgado em 399 a.C. por 501 cidadãos atenienses, acusado de 'corromper a juventude'. Foi condenado por 280 votos contra 221.",
+   glossary:"Cicuta: veneno vegetal usado como método de execução em Atenas.",
+   ficha:"Tipo: Pintura + texto histórico · Origem: Platão, Apologia de Sócrates, c. 399 a.C.; David, A Morte de Sócrates, 1787.",
+   text:"O julgamento e a condenação de Sócrates pela democracia ateniense em 399 a.C. revelam que:",
+   opts:[{"l":"A","t":"Sócrates foi corretamente punido pelas leis atenienses, pois realmente corrompeu a juventude ao ensinar jovens a questionar as tradições e os deuses da cidade, ameaçando a ordem pública.","s":1},
+    {"l":"B","t":"A democracia ateniense era, na prática, uma ditadura disfarçada: o tribunal de 501 cidadãos não tinha poder real, sendo apenas um instrumento dos tiranos para eliminar opositores políticos.","s":0},
+    {"l":"C","t":"O julgamento revela as contradições internas da democracia ateniense: ao mesmo tempo que era fundamentada no diálogo e na participação dos cidadãos, usou o voto da maioria para silenciar uma voz crítica — evidenciando que democracia não garante, por si só, liberdade de pensamento.","s":5},
+    {"l":"D","t":"O julgamento de Sócrates revela a tensão permanente entre a autoridade da maioria democrática e a liberdade de expressão individual — tensão que permanece relevante em debates contemporâneos sobre os limites da democracia.","s":4}]},
+  {id:20,phase:2,
+   intro:"Observe o Teatro de Epidauro e leia o texto sobre o legado grego.",
+   imgTitle:"Teatro de Epidauro (~340 a.C.)",
+   imgDesc:"Teatro grego em uso desde c. 340 a.C. Capacidade: 14.000 espectadores. A acústica é considerada perfeita. O teatro grego nasceu de rituais religiosos em honra a Dionísio. Tragédias e comédias eram eventos cívicos gratuitos financiados pelo Estado.",
+   imgUrl:"https://commons.wikimedia.org/wiki/Special:FilePath/The_theatre_of_Epidaurus.jpg?width=800",
+   imgCredit:"Fotografia: Andreas Trepte, CC BY-SA 2.5. Epidauro, Grécia.",
+   docType:"Fonte material (arquitetura) + texto acadêmico",
+   docTitle:"O legado da Grécia Antiga — uma análise crítica",
+   transcr:"\"A democracia, a filosofia, o teatro, as olimpíadas, a geometria, a medicina científica — criações que estruturam boa parte do mundo contemporâneo têm origens no mundo grego. No entanto, essa Grécia 'clássica' conviveu com a escravidão de dezenas de milhares de pessoas, a exclusão total das mulheres da vida política e o imperialismo de Atenas sobre outras cidades. A herança grega é, portanto, complexa e contraditória.\"",
+   glossary:"",
+   ficha:"Tipo: Fonte material + texto acadêmico · Palavras-chave: legado grego, democracia, escravidão, pensamento crítico.",
+   text:"Ao analisar a herança da Grécia Antiga para o mundo contemporâneo, a abordagem historicamente mais adequada é:",
+   opts:[{"l":"A","t":"Reconhecer simultaneamente as contribuições inovadoras da civilização grega — democracia, filosofia, teatro, ciência — e suas profundas contradições — escravidão, exclusão feminina, imperialismo —, pois apenas uma análise crítica permite compreender como certos valores foram selecionados pela tradição ocidental enquanto outros aspectos foram silenciados.","s":5},
+    {"l":"B","t":"Celebrar o legado grego sem reservas, pois a Grécia Antiga foi a civilização mais avançada de todos os tempos e criou todos os valores que tornam as sociedades ocidentais superiores às demais civilizações do planeta.","s":0},
+    {"l":"C","t":"Rejeitar o estudo da Grécia Antiga por tratar-se de uma civilização escravocrata e sexista, cujo legado é irrelevante para o Brasil, país formado pela herança indígena, africana e portuguesa.","s":1},
+    {"l":"D","t":"Valorizar as contribuições da Grécia Antiga — democracia, filosofia, artes — reconhecendo ao mesmo tempo suas limitações históricas como escravidão e exclusão feminina, sem que isso invalide sua importância para a história do pensamento ocidental.","s":4}]},
+];
+
+// ================================================================
+// FIREBASE HELPERS
+// ================================================================
+const TK = n => n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]/g,'_');
+
+function showLoad(msg='Carregando...'){document.getElementById('ldTxt').textContent=msg;document.getElementById('ld').classList.add('on')}
+function hideLoad(){document.getElementById('ld').classList.remove('on')}
+
+function checkFirebase(){if(FB.includes('SEU-PROJETO'))document.getElementById('cfgWarn').style.display='block'}
+
+async function fbGet(path){
+  try{const r=await fetch(`${FB}/${path}.json`);const d=await r.json();return d||null}
+  catch(e){console.error('fbGet',path,e);return null}
+}
+async function fbSet(path,val){
+  try{await fetch(`${FB}/${path}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(val)});return true}
+  catch(e){console.error('fbSet',path,e);return false}
+}
+async function fbDel(path){
+  try{await fetch(`${FB}/${path}.json`,{method:'DELETE'});return true}
+  catch(e){return false}
+}
+
+// ================================================================
+// APP STATE
+// ================================================================
+let currentUser=null, currentQ=0, answers={}, _sel={};
+
+function isTeste(){return currentUser===TESTE}
+function phase1Questions(){return QUESTIONS.filter(q=>q.phase===1)}
+function phase2Questions(){return QUESTIONS.filter(q=>q.phase===2)}
+
+function totalAvailable(f2released){
+  return f2released?QUESTIONS.length:phase1Questions().length;
+}
+
+// ================================================================
+// PUBLIC TABS
+// ================================================================
+function switchTab(tab){
+  document.getElementById('tabLogin').classList.toggle('active',tab==='login');
+  document.getElementById('tabVisit').classList.toggle('active',tab==='visit');
+  document.getElementById('tabRank').classList.toggle('active',tab==='rank');
+  document.getElementById('loginPanel').style.display=tab==='login'?'flex':'none';
+  document.getElementById('visitPanel').style.display=tab==='visit'?'block':'none';
+  document.getElementById('rankPanel').style.display=tab==='rank'?'block':'none';
+  if(tab==='visit')renderVisitor();
+  if(tab==='rank')renderPublicRanking();
+}
+
+// ── VISITOR MODE ────────────────────────────────────────────────
+async function renderVisitor(){
+  const vc=document.getElementById('visitContent');
+  vc.innerHTML='<div style="text-align:center;color:rgba(245,237,216,.5);padding:2rem;font-style:italic">Carregando questões...</div>';
+  const f2=await fbGet('config/fase2');
+  const f2rel=f2===true;
+  let html='';
+  const ph1=phase1Questions();
+  html+=`<h3 style="font-family:'Playfair Display',serif;color:#C8941A;font-size:18px;margin-bottom:1rem;margin-top:.5rem">Fase 1 — Egito Antigo e Civilizações da África, Ásia e Américas</h3>`;
+  ph1.forEach(q=>{html+=visitorQCard(q)});
+  if(f2rel){
+    const ph2=phase2Questions();
+    html+=`<h3 style="font-family:'Playfair Display',serif;color:#C8941A;font-size:18px;margin-bottom:1rem;margin-top:1.5rem;border-top:1px solid rgba(200,148,26,.3);padding-top:1rem">Fase 2 — Grécia Antiga: Pólis, Democracia e Legado</h3>`;
+    ph2.forEach(q=>{html+=visitorQCard(q)});
+  } else {
+    html+=`<div class="phase2-locked"><div style="font-size:36px;margin-bottom:.5rem">🔒</div><div style="font-family:'Playfair Display',serif;color:rgba(245,237,216,.8);font-size:18px">Fase 2 ainda não liberada</div><div style="color:rgba(245,237,216,.45);font-size:14px;margin-top:.4rem;font-style:italic">O professor liberará em breve!</div></div>`;
+  }
+  vc.innerHTML=html;
+}
+
+function visitorQCard(q){
+  const docBtn=q.imgUrl||q.transcr?`<span class="vis-doc-btn" onclick="openDocFromQ(${q.id})">📄 Ver Documento ${q.id}</span>`:'';
+  const optsHtml=q.opts.map(o=>`<div class="vis-opt"><div class="vis-ltr">${o.l}</div><div class="vis-t">${o.t}</div></div>`).join('');
+  return `<div class="vis-q"><div class="vis-qh"><span class="vis-qn">${q.id}</span><span style="color:rgba(245,237,216,.6);font-size:13px">/ Questão</span><span class="vis-phase">Fase ${q.phase}</span></div><div class="vis-body"><p class="vis-intro">${q.intro}</p>${docBtn}<p class="vis-txt">${q.text}</p><div class="opts">${optsHtml}</div></div></div>`;
+}
+
+// ── PUBLIC RANKING ───────────────────────────────────────────────
+async function renderPublicRanking(){
+  const rc=document.getElementById('rankContent');
+  rc.innerHTML=`<div class="rank-lock"><div class="rank-lock-ico">⏳</div><div class="rank-lock-ttl" style="color:rgba(245,237,216,.5)">Verificando...</div></div>`;
+  const [rel,f2]=await Promise.all([fbGet('config/released'),fbGet('config/fase2')]);
+  if(!rel){
+    rc.innerHTML=`<div class="rank-lock"><div class="rank-lock-ico">🔒</div><div class="rank-lock-ttl">Ranking ainda não divulgado</div><div class="rank-lock-sub">O professor liberará ao final da fase.<br>Volte em breve!</div></div>`;
+    return;
+  }
+  const maxPts=f2===true?100:50;
+  const allEq=await fbGet('equipes')||{};
+  const tn=Object.keys(TEAMS).filter(t=>t!=='admin'&&!TEAMS[t].teste);
+  const sc=tn.map(t=>{
+    const td=allEq[TK(t)]||{};
+    const pts=Object.values(td).reduce((s,a)=>s+(a||0),0);
+    const ans=Object.keys(td).length;
+    return{name:t,pts,ans,members:TEAMS[t].members};
+  }).sort((a,b)=>b.pts-a.pts);
+  const medals=['🥇','🥈','🥉'];
+  let html=`<div style="text-align:center;margin-bottom:1rem"><div class="rank-ttl">Ranking ${f2===true?'Geral':'Fase 1'}</div><span class="rank-badge">2026 · Olimpíada Mirim em História</span></div>`;
+  html+=`<button class="rank-ref" onclick="renderPublicRanking()">↻ Atualizar</button>`;
+  sc.forEach((s,i)=>{
+    const pct=Math.round(s.pts/maxPts*100);
+    const posClass=i===0?'rp1':i===1?'rp2':i===2?'rp3':'rpn';
+    html+=`<div class="rank-card"><div class="rank-pos ${posClass}">${i+1}</div><div style="font-size:22px;min-width:28px;text-align:center">${medals[i]||''}</div><div class="rank-inf"><div class="rank-nm">${s.name}</div><div class="rank-mb">${s.members.join(' · ')}</div><div class="rank-bw"><div class="rank-bf" style="width:${pct}%"></div></div></div><div><div class="rank-pts">${s.pts}</div><div class="rank-ptl">pontos</div><div class="rank-ans">${s.ans}/${f2===true?20:10} questões</div></div></div>`;
+  });
+  html+=`<div class="rank-foot">Pontuação máxima: ${maxPts} pts · Fase 2 ${f2===true?'liberada':'pendente'}</div>`;
+  rc.innerHTML=html;
+}
+
+// ================================================================
+// LOGIN
+// ================================================================
+document.getElementById('teamSel').addEventListener('change',function(){document.getElementById('loginErr').textContent=''});
+
+async function doLogin(){
+  const t=document.getElementById('teamSel').value;
+  const p=document.getElementById('passIn').value;
+  const e=document.getElementById('loginErr');
+  if(!t){e.textContent='Selecione sua equipe.';return}
+  if(!p){e.textContent='Digite a senha.';return}
+  if(!TEAMS[t]||TEAMS[t].pass!==p){e.textContent='Senha incorreta.';return}
+  e.textContent='';
+  showLoad('Entrando...');
+  try{
+    currentUser=t;
+    if(t==='admin'){await showAdmin()}
+    else{
+      const resps=await fbGet(`equipes/${TK(t)}`)||{};
+      answers=resps;
+      await showMain();
+    }
+  }catch(err){e.textContent='Erro de conexão com o Firebase.';currentUser=null}
+  hideLoad();
+}
+
+function doLogout(){
+  currentUser=null;currentQ=0;answers={};
+  document.getElementById('pubScreen').style.display='flex';
+  document.getElementById('mainApp').style.display='none';
+  document.getElementById('teamSel').value='';
+  document.getElementById('passIn').value='';
+  document.getElementById('loginErr').textContent='';
+  switchTab('login');
+}
+
+// ================================================================
+// ADMIN PANEL
+// ================================================================
+async function showAdmin(){
+  document.getElementById('pubScreen').style.display='none';
+  document.getElementById('mainApp').style.display='flex';
+  document.getElementById('hdrTeam').textContent='Painel do Professor';
+  document.getElementById('scorePnl').style.display='none';
+  document.getElementById('navTabs').innerHTML='';
+  document.getElementById('testBanner').style.display='none';
+  document.getElementById('phase2Banner').style.display='none';
+  await renderAdmin();
+}
+
+async function renderAdmin(){
+  document.getElementById('content').innerHTML='<div style="padding:40px;text-align:center;color:rgba(26,18,7,.4);font-style:italic">Carregando dados...</div>';
+  const [allEq,rel,f2]=await Promise.all([fbGet('equipes'),fbGet('config/released'),fbGet('config/fase2')]);
+  const data=allEq||{};
+  const released=rel===true;
+  const fase2rel=f2===true;
+  const tn=Object.keys(TEAMS).filter(t=>t!=='admin'&&!TEAMS[t].teste);
+  const maxAvail=fase2rel?100:50;
+  const sc=tn.map(t=>{
+    const td=data[TK(t)]||{};
+    const pts=Object.values(td).reduce((s,a)=>s+(a||0),0);
+    const ans=Object.keys(td).length;
+    return{name:t,pts,ans,members:TEAMS[t].members};
+  }).sort((a,b)=>b.pts-a.pts);
+  const active=sc.filter(s=>s.ans>0).length;
+  const avg=Math.round(sc.reduce((s,t)=>s+t.pts,0)/tn.length);
+  const testeData=data[TK(TESTE)]||{};
+  const testePts=Object.values(testeData).reduce((s,a)=>s+(a||0),0);
+  const testeAns=Object.keys(testeData).length;
+  const rows=sc.map((s,i)=>{
+    const rc=i===0?'rk1':i===1?'rk2':i===2?'rk3':'rkn';
+    const bw=Math.round(s.pts/maxAvail*100);
+    const pts=released?s.pts:'<span style="color:rgba(26,18,7,.3);font-style:italic;font-size:13px">aguardando</span>';
+    return`<tr><td><span class="rk-m ${rc}">${i+1}</span>${s.name}<div class="mbrs">${s.members.join(' · ')}</div><div class="pmini"><div class="pmf" style="width:${bw}%"></div></div></td><td style="color:rgba(26,18,7,.5);font-size:13px">${s.ans}/${fase2rel?20:10}</td><td>${pts}</td></tr>`;
+  }).join('');
+  const pRows=Object.entries(TEAMS).filter(([k])=>k!=='admin'&&k!==TESTE).map(([k,v])=>`<div class="pass-row"><span>${k}</span><span class="pass-code">${v.pass}</span></div>`).join('');
+  document.getElementById('content').innerHTML=`<div class="adm">
+    <div class="adm-top"><div class="adm-ttl">Painel do Professor — 2026</div><div><button class="btn-ref" onclick="renderAdmin()">↻ Atualizar</button><button class="btn-clr" onclick="clearTeste()">🔄 Limpar Teste</button></div></div>
+    <div class="rel-box ${released?'on':''}">
+      <div><div class="rel-ttl">${released?'✓ Pontuações divulgadas':'🔒 Pontuações bloqueadas'}</div><div class="rel-sub">${released?'Equipes veem seus pontos e o ranking está público.':'Equipes veem apenas "aguardando". Só você vê os pontos.'}</div></div>
+      <div class="tgl"><span class="tgl-l ${released?'tgl-on':'tgl-off'}">${released?'Divulgado':'Bloqueado'}</span><label class="tgl-w"><input type="checkbox" id="relTgl" ${released?'checked':''} onchange="toggleRel(this.checked)"><span class="tgl-s"></span></label></div>
+    </div>
+    <div class="rel-box ${fase2rel?'on2':''}">
+      <div><div class="rel-ttl">${fase2rel?'✓ Fase 2 liberada para as equipes':'🔒 Fase 2 bloqueada'}</div><div class="rel-sub">${fase2rel?'Equipes já podem responder as questões 11 a 20.':'Equipes só veem as questões 1 a 10.'}</div></div>
+      <div class="tgl"><span class="tgl-l ${fase2rel?'tgl-on2':'tgl-off'}">${fase2rel?'Liberada':'Bloqueada'}</span><label class="tgl-w"><input type="checkbox" class="t2" id="f2Tgl" ${fase2rel?'checked':''} onchange="toggleF2(this.checked)"><span class="tgl-s"></span></label></div>
+    </div>
+    <div class="adm-stats"><div class="stat-c"><div class="stat-n">${tn.length}</div><div class="stat-l">Equipes</div></div><div class="stat-c"><div class="stat-n">${active}</div><div class="stat-l">Participando</div></div><div class="stat-c"><div class="stat-n">${released?avg+'pts':'—'}</div><div class="stat-l">Média</div></div></div>
+    <table class="rk-tbl"><thead><tr><th>Equipe</th><th>Questões</th><th>Pontos</th></tr></thead><tbody>${rows}
+      <tr class="row-test"><td><span style="font-size:11px;color:rgba(26,18,7,.4);margin-right:6px">[TESTE]</span>⚗️ Equipe Teste<div class="mbrs">Professor · não aparece no ranking</div></td><td style="color:rgba(26,18,7,.5);font-size:13px">${testeAns}/${fase2rel?20:10}</td><td>${testePts}</td></tr>
+    </tbody></table>
+    <div class="pass-sec"><div class="pass-ttl">Senhas das equipes</div>${pRows}<div class="pass-row" style="opacity:.6"><span>⚗️ Equipe Teste (professor)</span><span class="pass-code">teste2026</span></div><div class="pass-row"><span>Professor</span><span class="pass-code">${TEAMS['admin'].pass}</span></div></div>
+  </div>`;
+}
+
+async function toggleRel(v){
+  if(!confirm(v?'Divulgar pontuações para todos agora?':'Bloquear novamente?')){document.getElementById('relTgl').checked=!v;return}
+  showLoad(v?'Divulgando...':'Bloqueando...');
+  await fbSet('config/released',v);
+  hideLoad();await renderAdmin();
+}
+async function toggleF2(v){
+  if(!confirm(v?'Liberar Fase 2 para todas as equipes agora?':'Bloquear a Fase 2 novamente?')){document.getElementById('f2Tgl').checked=!v;return}
+  showLoad(v?'Liberando Fase 2...':'Bloqueando Fase 2...');
+  await fbSet('config/fase2',v);
+  hideLoad();await renderAdmin();
+}
+async function clearTeste(){
+  if(!confirm('Limpar todas as respostas da Equipe Teste?'))return;
+  showLoad('Limpando...');
+  await fbDel(`equipes/${TK(TESTE)}`);
+  hideLoad();await renderAdmin();
+}
+
+// ================================================================
+// MAIN APP
+// ================================================================
+async function showMain(){
+  document.getElementById('pubScreen').style.display='none';
+  document.getElementById('mainApp').style.display='flex';
+  document.getElementById('scorePnl').style.display='flex';
+  document.getElementById('hdrTeam').textContent=currentUser;
+  document.getElementById('testBanner').style.display=isTeste()?'block':'none';
+  const f2rel=await fbGet('config/fase2')===true;
+  document.getElementById('phase2Banner').style.display=f2rel?'block':'none';
+  buildNav(f2rel);
+  await renderQ(currentQ,f2rel);
+  await updateScore(f2rel);
+}
+
+function buildNav(f2rel){
+  const tabs=document.getElementById('navTabs');tabs.innerHTML='';
+  const ph1=phase1Questions();
+  const ph2=f2rel?phase2Questions():[];
+  const allQ=[...ph1,...ph2];
+  // Phase 1 separator
+  const sep1=document.createElement('div');sep1.className='nav-sep';sep1.textContent='Fase 1';tabs.appendChild(sep1);
+  ph1.forEach((q,i)=>{
+    const tab=document.createElement('div');
+    const gi=i; // global index
+    tab.className='nav-tab'+(gi===currentQ?' active':'')+(answers['q'+q.id]!==undefined?' answered':'');
+    tab.textContent='Q'+q.id;
+    tab.onclick=async()=>{currentQ=gi;buildNav(f2rel);await renderQ(gi,f2rel)};
+    tabs.appendChild(tab);
+  });
+  if(f2rel){
+    const sep2=document.createElement('div');sep2.className='nav-sep';sep2.textContent='Fase 2';tabs.appendChild(sep2);
+    ph2.forEach((q,i)=>{
+      const gi=ph1.length+i;
+      const tab=document.createElement('div');
+      tab.className='nav-tab'+(gi===currentQ?' active':'')+(answers['q'+q.id]!==undefined?' answered':'');
+      tab.textContent='Q'+q.id;
+      tab.onclick=async()=>{currentQ=gi;buildNav(f2rel);await renderQ(gi,f2rel)};
+      tabs.appendChild(tab);
+    });
+  }
+  // Result tab if all available answered
+  const totalAns=Object.keys(answers).filter(k=>{
+    const num=parseInt(k.replace('q',''));
+    const q=QUESTIONS.find(x=>x.id===num);
+    return q&&(f2rel||q.phase===1);
+  }).length;
+  const totalAvail=f2rel?20:10;
+  if(totalAns>=totalAvail){
+    const resTab=document.createElement('div');
+    resTab.className='nav-tab'+(currentQ===99?' active':'');
+    resTab.textContent='📊 Resultado';
+    resTab.onclick=async()=>{currentQ=99;buildNav(f2rel);await showResults(f2rel)};
+    tabs.appendChild(resTab);
+  }
+}
+
+async function updateScore(f2rel){
+  const rel=isTeste()||(await fbGet('config/released')===true);
+  const totalAvail=f2rel?20:10;
+  let total=0;
+  let ans=0;
+  Object.entries(answers).forEach(([k,s])=>{
+    const num=parseInt(k.replace('q',''));
+    const q=QUESTIONS.find(x=>x.id===num);
+    if(q&&(f2rel||q.phase===1)){total+=s;ans++}
+  });
+  document.getElementById('scAns').textContent=ans+'/'+totalAvail;
+  document.getElementById('scPts').textContent=rel?total:'—';
+  document.getElementById('progFill').style.width=(ans/totalAvail*100)+'%';
+}
+
+async function renderQ(idx,f2rel){
+  if(f2rel===undefined)f2rel=await fbGet('config/fase2')===true;
+  const allQ=[...phase1Questions(),...(f2rel?phase2Questions():[])];
+  if(idx>=allQ.length){await showResults(f2rel);return}
+  const q=allQ[idx];
+  const isAns=answers['q'+q.id]!==undefined;
+  const selScore=answers['q'+q.id];
+  const rel=isTeste()||(await fbGet('config/released')===true);
+  let selLetter=null;
+  if(isAns)q.opts.forEach(o=>{if(o.s===selScore)selLetter=o.l});
+  const docBtn=q.imgUrl||q.transcr?`<span class="doc-btn" onclick="openDocFromQ(${q.id})">📄 Ver Documento ${q.id}</span>`:'';
+  const optsHtml=q.opts.map(o=>{
+    let cls='opt';let sc='';
+    if(isAns){
+      cls+=' locked';
+      if(rel){
+        if(o.s===5)cls+=' r5';else if(o.s===4)cls+=' r4';else if(o.s===1)cls+=' r1';else cls+=' r0';
+        const sc2=o.s===5?'s5':o.s===4?'s4':o.s===1?'s1':'s0';
+        sc=`<span class="opt-s ${sc2}">${o.s}</span>`;
+      }
+      if(o.l===selLetter)cls+=' sel';
+    } else if(_sel[q.id]===o.l)cls+=' sel';
+    return`<div class="${cls}" onclick="selOpt(${q.id},'${o.l}',this)"><div class="opt-l">${o.l}</div><div class="opt-t">${o.t}</div>${sc}</div>`;
+  }).join('');
+  let actHtml='';
+  if(isAns){
+    actHtml=rel?`<div class="ans-badge">✓ Entregue — ${selScore} pontos</div>`:`<div class="lock-msg"><span style="font-size:18px">🔒</span><span>Resposta entregue. Pontuação revelada quando o professor divulgar.</span></div>`;
+    const nxt=idx+1;
+    if(nxt<allQ.length)actHtml+=`<button class="btn-nxt" style="margin-top:8px" onclick="currentQ=${nxt};buildNav(${f2rel});renderQ(${nxt},${f2rel})">Próxima →</button>`;
+    else actHtml+=`<button class="btn-nxt" style="margin-top:8px" onclick="currentQ=99;buildNav(${f2rel});showResults(${f2rel})">Ver resultado →</button>`;
+  } else {
+    actHtml=`<button class="btn-conf" id="bConf" onclick="confirmAns(${q.id},${f2rel})" disabled>Entregar resposta</button>`;
+  }
+  const phBadge=`<span class="q-phase">Fase ${q.phase}</span>`;
+  document.getElementById('content').innerHTML=`<div class="q-card">
+    <div class="q-hdr"><span class="q-num">${q.id}</span><span class="q-nl">/ Questão</span>${phBadge}<span class="q-status">${isAns?'✓ Entregue':'Pendente'}</span></div>
+    <div class="q-body"><p class="q-intro">${q.intro}</p>${docBtn}<p class="q-text">${q.text}</p><div class="opts">${optsHtml}</div><div class="q-actions">${actHtml}</div></div>
+  </div>${(isAns&&rel)?'<div style="font-size:12px;color:rgba(26,18,7,.4);font-style:italic;text-align:center;padding:6px">Pesos: melhor = 5 · segunda melhor = 4 · parcialmente correta = 1 · incorreta = 0</div>':''}`;
+}
+
+function selOpt(qid,letter,el){
+  if(answers['q'+qid]!==undefined)return;
+  _sel[qid]=letter;
+  document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');
+  el.querySelector('.opt-l').style.cssText='background:#C8941A;color:#1A1207;border-color:#C8941A';
+  const b=document.getElementById('bConf');if(b)b.disabled=false;
+}
+
+async function confirmAns(qid,f2rel){
+  const letter=_sel[qid];if(!letter)return;
+  const q=QUESTIONS.find(q=>q.id===qid);
+  const opt=q.opts.find(o=>o.l===letter);
+  if(!confirm(`Confirmar alternativa "${letter}"?\n\nApós entregar não é possível alterar.`))return;
+  showLoad('Salvando resposta...');
+  const ok=await fbSet(`equipes/${TK(currentUser)}/q${qid}`,opt.s);
+  if(ok){
+    answers['q'+qid]=opt.s;
+    await updateScore(f2rel);
+    buildNav(f2rel);
+    await renderQ(currentQ,f2rel);
+  } else {
+    alert('Erro ao salvar. Verifique a conexão e tente novamente.');
+  }
+  hideLoad();
+}
+
+async function resetTeste(){
+  if(!confirm('Limpar todas as respostas do teste?'))return;
+  showLoad('Limpando...');
+  await fbDel(`equipes/${TK(TESTE)}`);
+  answers={};currentQ=0;
+  const f2rel=await fbGet('config/fase2')===true;
+  hideLoad();buildNav(f2rel);await renderQ(0,f2rel);await updateScore(f2rel);
+}
+
+async function showResults(f2rel){
+  if(f2rel===undefined)f2rel=await fbGet('config/fase2')===true;
+  const rel=isTeste()||(await fbGet('config/released')===true);
+  const avail=f2rel?QUESTIONS:QUESTIONS.filter(q=>q.phase===1);
+  let total=0;let ans=0;
+  avail.forEach(q=>{const s=answers['q'+q.id];if(s!==undefined){total+=s;ans++}});
+  if(!rel){
+    document.getElementById('content').innerHTML=`<div style="padding:4px"><div class="res-lock"><div style="font-size:36px;margin-bottom:.5rem">🔒</div><div style="font-family:'Playfair Display',serif;font-size:18px;color:#1A3A5C;margin-bottom:.3rem">Resultado ainda não divulgado</div><div style="font-size:14px;color:rgba(26,18,7,.55);font-style:italic">Você respondeu ${ans} de ${avail.length} questões. Aguarde o professor!</div></div></div>`;
+    return;
+  }
+  const maxPts=avail.length*5;
+  const pct=Math.round(total/maxPts*100);
+  let medal,mCls;
+  if(pct>=80){medal='Ouro';mCls='m-ouro'}else if(pct>=60){medal='Prata';mCls='m-prata'}else if(pct>=40){medal='Bronze';mCls='m-bronze'}else{medal='Participação';mCls='m-part'}
+  const rows=avail.map(q=>{
+    const sc=answers['q'+q.id];
+    if(sc===undefined)return`<div class="res-row"><span class="res-qn">${q.id}</span><span class="res-qa" style="font-style:italic;color:rgba(26,18,7,.4)">Não respondida</span><span class="res-qs s0">0</span></div>`;
+    const lt=q.opts.find(o=>o.s===sc)?.l||'?';
+    const sc2=sc===5?'s5':sc===4?'s4':sc===1?'s1':'s0';
+    return`<div class="res-row"><span class="res-qn">${q.id}</span><span class="res-qa">Alternativa ${lt}</span><span class="res-qs ${sc2}">${sc}</span></div>`;
+  }).join('');
+  document.getElementById('content').innerHTML=`<div style="padding:4px"><div class="res-hdr"><div style="font-size:48px;margin-bottom:.5rem">${pct>=80?'🥇':pct>=60?'🥈':pct>=40?'🥉':'📜'}</div><div class="res-ttl">Resultado · ${f2rel?'Fase 1 e 2':'Fase 1'} · 2026</div><div class="res-team">${currentUser}${isTeste()?' <span style="font-size:12px;opacity:.6">[modo revisão]</span>':''}</div><div class="res-big">${total}</div><div class="res-lbl">de ${maxPts} pontos (${pct}%)</div><span class="res-medal ${mCls}">Medalha de ${medal}</span></div><div class="res-bd"><div class="res-bdh">Detalhamento por questão</div>${rows}</div><div style="font-size:12px;color:rgba(26,18,7,.4);text-align:center;margin-top:10px;font-style:italic">Ouro ≥ 80% · Prata ≥ 60% · Bronze ≥ 40% · Participação abaixo de 40%</div></div>`;
+}
+
+// ================================================================
+// DOCUMENT MODAL + IMAGE LIGHTBOX
+// ================================================================
+function openDocFromQ(qid){
+  const q=QUESTIONS.find(x=>x.id===qid);
+  if(!q)return;
+  document.getElementById('mType').textContent=q.docType;
+  document.getElementById('mTitle').textContent=q.docTitle;
+  // Image — usa API do Wikimedia Commons (CORS habilitado)
+  const imgArea=document.getElementById('mImgArea');
+  imgArea.innerHTML='';
+  if(q.imgUrl){
+    const wrap=document.createElement('div');wrap.className='img-wrap';
+    wrap.title='Clique para ampliar';
+    wrap.innerHTML='<span class="img-loading">Carregando imagem histórica...</span>';
+    imgArea.appendChild(wrap);
+    const credit=document.createElement('div');credit.className='img-credit';credit.textContent=q.imgCredit;
+    imgArea.appendChild(credit);
+    loadWikiImage(q,wrap);
+  }
+  // Content
+  let html='';
+  if(q.transcr)html+=`<div class="transcr-box"><div class="transcr-lbl">${q.docType.includes('Adaptação')?'Adaptação didática':'Transcrição / Texto do documento'}</div><div class="transcr-txt">${q.transcr}</div></div>`;
+  if(q.glossary)html+=`<div class="gloss"><strong>Glossário:</strong> ${q.glossary}</div>`;
+  html+=`<div class="ficha-box" style="margin-top:10px"><div class="ficha-lbl">Ficha técnica</div><div class="ficha-txt">${q.ficha}</div></div>`;
+  document.getElementById('mContent').innerHTML=html;
+  document.getElementById('docModal').classList.add('open');
+}
+
+// ── WIKIMEDIA IMAGE LOADER (via API com CORS) ────────────────────
+async function loadWikiImage(q,wrap){
+  // Extrai o filename da URL Special:FilePath armazenada
+  const raw=q.imgUrl.split('Special:FilePath/').pop()?.split('?')[0]||'';
+  const filename=decodeURIComponent(raw);
+  if(!filename){showImgFail(wrap,q);return}
+
+  // API do Wikimedia Commons — origin=* habilita CORS para qualquer domínio
+  const api='https://commons.wikimedia.org/w/api.php?action=query'
+    +'&titles=File:'+encodeURIComponent(filename)
+    +'&prop=imageinfo&iiprop=url&iiurlwidth=720&format=json&origin=*';
+  try{
+    const r=await fetch(api);
+    const d=await r.json();
+    const pages=d?.query?.pages||{};
+    const page=Object.values(pages)[0];
+    const thumbUrl=page?.imageinfo?.[0]?.url;
+    if(!thumbUrl){showImgFail(wrap,q);return}
+
+    const img=new Image();
+    img.alt=q.imgTitle;
+    img.style.cssText='max-width:100%;max-height:420px;object-fit:contain;display:block';
+    img.onload=()=>{
+      wrap.innerHTML='';
+      wrap.appendChild(img);
+      wrap.onclick=()=>openLightbox(thumbUrl,q.imgCredit);
+    };
+    img.onerror=()=>showImgFail(wrap,q);
+    img.src=thumbUrl;
+  }catch(e){
+    showImgFail(wrap,q);
+  }
+}
+
+function showImgFail(wrap,q){
+  // Icons por tipo de documento
+  const icons={'Papiro':'📜','Pintura':'🖼','Pirâmide':'🔺','Estela':'🪨','Fotografia':'📷',
+    'Cerâmica':'🏺','Osso':'🦴','Máscara':'🎭','Quipu':'🪢','Busto':'🏛','Arquitetura':'🕌',
+    'Fresco':'🖼','Pintura ':'🖼','Escultura':'🗿','Texto':'📖','Discurso':'📜','Mapa':'🗺'};
+  let icon='🏛';
+  for(const [k,v] of Object.entries(icons)){if(q.docType.includes(k)){icon=v;break}}
+  const colors={'1':'#8B4513','2':'#2D6A4F','3':'#7D4E57','4':'#4A5568','5':'#2B4C7E',
+    '6':'#5C4A1E','7':'#4A2545','8':'#1A4A3A','9':'#3D1C5E','10':'#3B4A2F',
+    '11':'#1A3A5C','12':'#2A4A6C','13':'#1C3D5A','14':'#2B3D4F','15':'#1A3A5C',
+    '16':'#2C3E50','17':'#243B55','18':'#4A2545','19':'#2D3748','20':'#1A2A3A'};
+  const bg=colors[String(q.id)]||'#1A3A5C';
+  wrap.style.background=bg;
+  wrap.style.cursor='default';
+  wrap.innerHTML=`<div style="padding:24px;text-align:center;width:100%">
+    <div style="font-size:52px;margin-bottom:12px">${icon}</div>
+    <div style="color:rgba(245,237,216,.95);font-family:'Playfair Display',serif;font-size:15px;font-weight:700;margin-bottom:10px;line-height:1.4">${q.imgTitle}</div>
+    <div style="color:rgba(245,237,216,.65);font-size:13px;line-height:1.6;max-width:440px;margin:0 auto">${q.imgDesc}</div>
+    <div style="margin-top:14px;font-size:11px;color:rgba(245,237,216,.35);font-style:italic">${q.imgCredit}</div>
+  </div>`;
+}
+
+function closeModal(){document.getElementById('docModal').classList.remove('open')}
+
+function openLightbox(src,credit){
+  const lb=document.getElementById('lightbox');
+  const img=document.getElementById('lbImg');
+  img.referrerPolicy='no-referrer';
+  img.src=src;
+  document.getElementById('lbCredit').textContent=credit||'';
+  lb.classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('on');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeLightbox()}});
+
+// ================================================================
+// INIT
+// ================================================================
+document.getElementById('passIn').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+window.addEventListener('load',checkFirebase);
+</script>
+</body>
+</html>
